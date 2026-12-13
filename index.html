@@ -1,0 +1,1217 @@
+<!doctype html><html lang="sk"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>POIS skúškový trenažér</title>
+<meta name="claude:search" content="Obsahuje aj poznámky na učenie ku každej z 10 prednášok s tabuľkami a rámčekmi na zámeny. Sadzba ako e-book: papierový podklad, knižné písmo Literata, režimy Papier, Sépia a Noc a nastaviteľná veľkosť písma. Skúškový trenažér ABCD z predmetu Podnikové informačné systémy, 10 prednášok: PIS, ERP, CRM, SCM, e-business, komunikačné technológie, ekonomické, personálne, marketingové a výrobné IS. Ostrý test s časovačom a známkou, precvičovanie s vysvetlením a opakovanie chýb. Kvíz s bublinami ako na odpoveďovom hárku.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* E-book: papierový podklad, kniha-sadzba Literata, úzka kolóna ~62 znakov, nastaviteľné písmo a režimy čítania */
+:root{
+  --fs:18px;
+  --bg:#f7f3ea; --paper:#fffdf8; --ink:#2a2622; --muted:#6d655b; --line:#e3dccd;
+  --accent:#7a4b25; --accent-soft:#f1e7d8; --mark:#e9c46a;
+  --ok:#2f6b3a; --ok-soft:#e5efe1; --bad:#9b2f26; --bad-soft:#f6e3df;
+  --f-display:"Literata", Georgia, "Times New Roman", serif;
+  --f-body:"Literata", Georgia, "Times New Roman", serif;
+  --f-mono:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+:root[data-reader="sepia"]{
+  --bg:#efe3c8; --paper:#f6ecd6; --ink:#4a3a2a; --muted:#7a6650; --line:#dccaa6;
+  --accent:#8a4f1d; --accent-soft:#ead9b8; --mark:#d9a441;
+  --ok:#3d6b2f; --ok-soft:#e1e6c6; --bad:#9a3324; --bad-soft:#eed3c0; color-scheme:light}
+:root[data-reader="night"]{
+  --bg:#161513; --paper:#1f1d1a; --ink:#ddd5c7; --muted:#9c9384; --line:#35322c;
+  --accent:#d6a56b; --accent-soft:#2c261e; --mark:#c9a24a;
+  --ok:#8cc488; --ok-soft:#1e2a1d; --bad:#e58a7e; --bad-soft:#35201c; color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.65;
+  font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;hyphens:auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:20px 72px;transition:background .3s,color .3s}
+.wrap{max-width:36em;margin:0 auto;display:flex;flex-direction:column;gap:1.4rem}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15;font-weight:700}
+h1{font-size:clamp(1.75rem,5vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.2rem;font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-style:italic}
+p{margin:0}
+.lead{color:var(--muted);max-width:34em;font-size:1rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.4rem 1.5rem;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.stack{display:flex;flex-direction:column;gap:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* čítačka: písmo a režim */
+.reader{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;font-family:var(--f-mono);font-size:.8rem}
+.reader button{font:inherit;min-height:36px;min-width:40px;padding:4px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.reader button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.reader .sep{width:1px;background:var(--line);margin:4px 4px}
+
+/* mode cards */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px}
+.mode{all:unset;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:4px;font-family:var(--f-body)}
+.mode:hover{border-color:var(--accent)}
+.mode:focus-visible,button:focus-visible,.chip:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.mode b{font-family:var(--f-display);font-size:1.1rem}
+.mode span{color:var(--muted);font-size:.88rem;line-height:1.5}
+.mode .meta{font-family:var(--f-mono);font-size:.78rem;color:var(--accent)}
+.mode[disabled]{opacity:.45;cursor:not-allowed}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.88rem;background:var(--paper)}
+.chip input{accent-color:var(--accent);margin:0;width:16px;height:16px}
+.chip small{font-family:var(--f-mono);color:var(--muted)}
+
+button.btn{font-family:var(--f-mono);font-size:.95rem;font-weight:600;border-radius:6px;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--paper)}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* quiz */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.timer.low{color:var(--bad)}
+.progress{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qtag{display:inline-block;font-family:var(--f-mono);font-size:.78rem;color:var(--accent);font-style:italic}
+.qtext{font-size:1.18rem;font-weight:600;line-height:1.45}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{all:unset;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-family:var(--f-body);line-height:1.5}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.bub{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-family:var(--f-mono);font-size:.8rem;font-weight:600}
+.opt .t{min-width:0;padding-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.opt.locked{cursor:default}
+.explain{border-left:3px solid var(--mark);padding:.6rem 1rem;background:var(--accent-soft);border-radius:0 6px 6px 0;line-height:1.6}
+.explain b{font-family:var(--f-display)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.keys{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px}
+
+/* results */
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.grade{font-family:var(--f-display);font-weight:700;font-size:3.4rem;line-height:1;width:5rem;height:5rem;display:grid;place-items:center;border-radius:6px;background:var(--mark);color:#2a2622}
+.score .num{font-family:var(--f-display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.breakdown{display:grid;grid-template-columns:minmax(0,1.2fr) 2fr auto;gap:8px 12px;align-items:center;font-size:.9rem}
+.breakdown .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.breakdown .track i{display:block;height:100%;border-radius:4px}
+.breakdown .v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted)}
+.miss{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.miss .yours{color:var(--bad)} .miss .corr{color:var(--ok);font-weight:600}
+.miss .why{color:var(--muted);font-size:.92rem}
+.scale{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+/* poznámky */
+.nhome{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:8px}
+.nlink{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:.65rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-family:var(--f-body)}
+.nlink:hover{border-color:var(--accent)}.nlink:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nlink i{font-style:normal;font-family:var(--f-mono);color:var(--accent);font-weight:600;min-width:1.4em}
+.nlink.last{border-color:var(--accent);background:var(--accent-soft)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.toc button{flex:none;font-family:var(--f-mono);font-size:.85rem;min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.toc button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.note{line-height:1.72}
+.note h3{font-size:1.18rem;margin:1.9rem 0 .6rem;font-weight:700}
+.note p{margin:.6rem 0}
+.note ul,.note ol{margin:.5rem 0;padding-left:1.3em}.note li{margin:.3rem 0}
+.note .intro{font-size:1.08rem;margin-top:0}
+.note .quote{font-style:italic;color:var(--muted);border-left:2px solid var(--line);padding-left:1rem}
+.note .flow{font-family:var(--f-mono);font-size:.92rem;background:var(--accent-soft);padding:.7rem 1rem;border-radius:6px;line-height:1.6}
+.note dl{margin:.6rem 0}.note dt{font-weight:700;margin-top:.6rem}.note dd{margin:0 0 0 1.2em}
+.note .key,.note .warn,.note .example{margin:1rem 0;padding:.75rem 1rem;border-radius:0 6px 6px 0;font-size:.97rem;line-height:1.6}
+.note .key{border-left:3px solid var(--accent);background:var(--accent-soft)}
+.note .warn{border-left:3px solid var(--bad);background:var(--bad-soft)}
+.note .example{border-left:3px solid var(--mark);background:var(--paper);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.note table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.93rem;line-height:1.5}
+.note th{text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.82rem;color:var(--muted);border-bottom:2px solid var(--line);padding:.4rem .5rem}
+.note td{border-bottom:1px solid var(--line);padding:.5rem;vertical-align:top}
+.note td:first-child{font-weight:600}
+@media(max-width:560px){.note thead,.note tr:first-child:has(th){display:none}.note tr{display:grid;padding:.5rem 0;border-bottom:1px solid var(--line)}.note td{border:0;padding:2px 0}.note td::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:.75rem;font-weight:400;color:var(--muted)}}
+.nfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1rem}
+.explain .tonote{all:unset;cursor:pointer;display:inline-block;margin-top:.4rem;font-family:var(--f-mono);font-size:.85rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<div class="reader" role="toolbar" aria-label="Nastavenie čítania">
+  <button id="fsm" aria-label="Menšie písmo">A−</button><button id="fsp" aria-label="Väčšie písmo">A+</button>
+  <span class="sep"></span>
+  <button data-r="paper">Papier</button><button data-r="sepia">Sépia</button><button data-r="night">Noc</button>
+</div>
+<div class="wrap" id="app" style="max-width:none;margin:0;width:100%"></div>
+</div>
+
+<div id="notes-src" hidden>
+
+<section data-l="1">
+<p class="intro">PIS nie je iba softvér. Je to sociotechnický systém, ktorý prepája <b>procesy, dáta, ľudí a technológie</b>, a tým aj spôsob riadenia podniku.</p>
+
+<h3>Čo je informačný systém</h3>
+<dl>
+<dt>Molnár</dt><dd>Súbor ľudí, technických prostriedkov a metód (programov), ktoré zabezpečujú zber, prenos, spracovanie a uchovanie dát na prezentáciu informácií pre potreby riadenia.</dd>
+<dt>Hindls</dt><dd>Konzistentné usporiadanie množiny komponentov, ktoré spolupracujú na tvorbe, zhromažďovaní, spracovaní, prenose a rozširovaní informácií. Prvky: ľudia (užívatelia) a informačné zdroje.</dd>
+<dt>Moderne</dt><dd>Usporiadaný súbor ľudí, dát, postupov, technológií a pravidiel. Výsledkom nie sú „dáta v počítači“, ale informácie použiteľné na rozhodovanie.</dd>
+</dl>
+<p class="quote">„Informácia je údaj obohatený o relevantnosť a účel.“ (P. F. Drucker). Keď sa zmení systém, mení sa aj práca ľudí, preto PIS nie je iba IT projekt.</p>
+
+<h3>Pyramída DIKW</h3>
+<ol class="steps">
+<li><b>Dáta</b> – surové záznamy: <i>14 dní meškania</i>.</li>
+<li><b>Informácia</b> – dáta s kontextom: <i>zákazka prekročila SLA</i>.</li>
+<li><b>Znalosť</b> – interpretácia, vzory, príčiny: <i>pri dodávateľovi A rastie riziko meškania</i>.</li>
+<li><b>Múdrosť / rozhodnutie</b> – čo urobíme a prečo: <i>zmeníme plán a objednáme alternatívny materiál</i>.</li>
+</ol>
+<p>PIS je „nervový systém“ podniku: udalosť → záznam → spracovanie → výstup (report, alert, rozhodnutie). Umožňuje auditovateľnosť (kto, kedy a prečo zmenil údaj).</p>
+<div class="warn"><b>Typická chyba:</b> podnik kúpi softvér, ale nezmení procesy ani zodpovednosti za dáta. Výsledok: <i>drahší chaos</i>.</div>
+
+<h3>Komponenty IS</h3>
+<table><tr><th>Komponent</th><th>Čo obsahuje</th></tr>
+<tr><td>Hardvér</td><td>zariadenia, sieť, servery, senzory, terminály</td></tr>
+<tr><td>Softvér</td><td>aplikácie, databázy, integrácia, analytika, AI</td></tr>
+<tr><td>Orgware</td><td>pravidlá, roly, postupy, SLA, bezpečnostné politiky, dokumentácia</td></tr>
+<tr><td>Peopleware</td><td>používatelia, vlastníci procesov, analytici, administrátori, vedenie</td></tr>
+<tr><td>Dataware</td><td>dátové modely, master data, kvalita dát, metadáta, vlastníctvo dát</td></tr></table>
+<p>Slabý článok PIS býva často <b>mimo IT</b>: nejasné roly, zlé dáta, odpor používateľov.</p>
+
+<h3>Typy PIS</h3>
+<ul>
+<li><b>ERP</b> – jadro: ekonomika, logistika, výroba, nákup, sklad, predaj, HR, účtovníctvo. Odpovedá na otázku „Čo máme, čo robíme, koľko to stojí a aký je stav?“</li>
+<li><b>CRM</b> – zákazníci, príležitosti, kampane, servis. Funnel: <b>lead → príležitosť → ponuka → objednávka (v ERP) → servis</b>. Bez disciplíny používateľov sa z CRM stane neúplný adresár.</li>
+<li><b>SCM</b> – správny materiál v správnom čase na správnom mieste.</li>
+<li><b>MES</b> – riadi výrobu na dielni (operácie, stroje, prestoje). <b>APS</b> – pokročilé plánovanie s ohľadom na kapacity a obmedzenia.</li>
+<li><b>PLM</b> – životný cyklus výrobku (výkresy, verzie, kusovníky, zmeny). PLM dodáva pravdivé produktové dáta a ERP ich používa na nákup a výrobu.</li>
+<li><b>Digitálne dvojča</b> – dátový model reálneho objektu alebo procesu na simuláciu. <b>IoT</b> – senzory. <b>Edge computing</b> – spracovanie dát blízko zdroja.</li>
+<li><b>BI</b> – dashboardy, KPI, drill-down. Zásada: najprv otázka manažéra, potom dashboard. Dobrý dashboard má málo metrík, jasné definície a vlastníka dát.</li>
+<li><b>OIS</b> – kancelárske a kolaboračné systémy (e-mail, dokumenty, kalendár). Riziko: tieňové IT.</li>
+<li><b>EDI</b> – štandardizovaná výmena dokumentov s partnermi (objednávky, dodacie listy, faktúry). <b>API</b> – prepojenie aplikácií v reálnom čase.</li>
+</ul>
+<div class="key"><b>Pozor na zámenu:</b> ERP sa pýta „Aký je stav objednávky?“, BI sa pýta „Prečo objednávky meškajú a čo sa stane ďalej?“</div>
+
+<h3>Procesy end-to-end</h3>
+<table><tr><th>Proces</th><th>Od – do</th></tr>
+<tr><td>Order-to-Cash</td><td>ponuka a objednávka zákazníka → dodanie → faktúra → platba</td></tr>
+<tr><td>Procure-to-Pay</td><td>požiadavka na nákup → objednávka → príjem materiálu → úhrada dodávateľovi</td></tr>
+<tr><td>Plan-to-Produce</td><td>plánovanie kapacít, materiálu, výroby, kvality</td></tr>
+<tr><td>Record-to-Report</td><td>účtovné záznamy → uzávierky → výkazy, controlling</td></tr>
+<tr><td>Hire-to-Retire</td><td>nábor → pracovný pomer → mzdy → vzdelávanie → ukončenie</td></tr></table>
+
+<h3>Dáta v ERP</h3>
+<ul>
+<li><b>Kmeňové (master) dáta</b> – stabilné: zákazník, dodávateľ, položka, kusovník, pracovisko, účet.</li>
+<li><b>Transakčné dáta</b> – udalosti: objednávka, príjemka, faktúra, výrobný úkon, reklamácia.</li>
+<li><b>Číselníky</b> – jednotné kódy: skladové miesta, nákladové strediská.</li>
+</ul>
+<div class="warn">Čistenie dát začína <b>pred implementáciou</b>, nie pri go-live.</div>
+
+<h3>Úrovne riadenia</h3>
+<table><tr><th>Systém</th><th>Pre koho a na čo</th></tr>
+<tr><td>TPS</td><td>operatíva – rutinné transakcie. Test: ak hodinu nefunguje, zastaví sa prevádzka?</td></tr>
+<tr><td>MIS</td><td>stredný manažment – plán vs. skutočnosť, odchýlky, OEE</td></tr>
+<tr><td>EIS</td><td>vrchol – „čo sa deje“ (sumár interných a externých ukazovateľov)</td></tr>
+<tr><td>DSS</td><td>vrchol – „čo ak“ a „čo urobiť“ (scenáre, simulácie)</td></tr></table>
+<p>Čím vyššia úroveň, tým viac agregácie, externých dát a neistoty. <i>Operátor vidí kus, manažér trend, riaditeľ riziko.</i></p>
+
+<h3>Architektúra a integrácia</h3>
+<ul>
+<li><b>Vrstvy:</b> technologická → dátová → aplikačná → procesná/organizačná.</li>
+<li><b>Best-of-breed</b> = najlepší nástroj pre každú funkciu. <b>Suite</b> = jeden balík.</li>
+<li><b>SaaS</b> – dodávateľ rieši aktualizácie a infraštruktúru. Riziko: <b>vendor lock-in</b>, teda závislosť od jedného poskytovateľa.</li>
+<li><b>ETL/ELT</b> – presun a transformácia dát do dátového skladu. <b>Lakehouse</b> = jazero + sklad.</li>
+<li>Antipattern <b>„point-to-point špageta“</b>: každý systém posiela dáta každému inak.</li>
+<li><b>Životný cyklus informácie:</b> vznik → zber → spracovanie → uloženie → použitie (a likvidácia).</li>
+</ul>
+
+<h3>AI a automatizácia</h3>
+<ul>
+<li>Prediktívna analytika, detekcia anomálií, optimalizácia, generatívna AI (copilot). Podmienka: kvalitné dáta a ľudský dohľad.</li>
+<li><b>RPA</b> napodobňuje kroky používateľa tam, kde chýba API. <b>Workflow</b> riadi schvaľovanie.</li>
+<li>Postup: <b>mapuj → zjednoduš → automatizuj → meraj</b>. Automatizovať zlý proces znamená robiť chyby rýchlejšie.</li>
+</ul>
+
+<h3>Bezpečnosť a regulácia</h3>
+<ul>
+<li><b>NIST CSF 2.0:</b> Govern, Identify, Protect, Detect, Respond, Recover.</li>
+<li><b>Princíp najmenších oprávnení</b> – iba prístup, ktorý rola potrebuje.</li>
+<li>Záloha nestačí: treba ju <b>obnoviť v teste</b>.</li>
+</ul>
+<table><tr><th>Regulácia</th><th>Rieši</th></tr>
+<tr><td>GDPR</td><td>osobné údaje</td></tr><tr><td>NIS2</td><td>kybernetické riziká, hlásenie incidentov</td></tr>
+<tr><td>Data Act</td><td>od 12. 9. 2025 dáta z pripojených produktov, ľahšia zmena cloudu</td></tr>
+<tr><td>AI Act</td><td>rizikovo orientovaný rámec AI, AI gramotnosť</td></tr>
+<tr><td>DORA</td><td>digitálna odolnosť finančného sektora</td></tr></table>
+
+<h3>Výber a implementácia PIS</h3>
+<ol class="steps">
+<li><b>Výber:</b> potreby, procesy, dodávatelia, <b>TCO</b> (licencie, implementácia, migrácia, školenia, podpora, výpadky).</li>
+<li><b>As-is</b> (dnes) → <b>to-be</b> (cieľ) → <b>gap analýza</b> (štandard systému vs. požiadavky) → roadmapa.</li>
+<li>Konfigurácia → testy (unit, integračné, <b>UAT</b>: používateľ testuje svoju prácu) → školenie podľa rolí → <b>go-live</b> → <b>hypercare</b> (stabilizácia).</li>
+<li><b>Change management:</b> ak vedenie ďalej používa Excel, ľudia pochopia, že nový PIS nie je priorita.</li>
+</ol>
+<p class="quote">Prínos = procesná zmena × kvalitné dáta × adopcia používateľov × stabilná technológia.</p>
+</section>
+
+<section data-l="2">
+<p class="intro"><b>ERP</b> (Enterprise Resource Planning) je aplikačný softvér na riadenie a koordináciu všetkých disponibilných podnikových zdrojov a aktivít. Jeho hlavnou vlastnosťou je <b>automatizovať a integrovať kľúčové procesy, funkcie a dáta celého podniku</b>.</p>
+
+<h3>História</h3>
+<ol class="steps">
+<li><b>BOMP</b> – spracovanie kusovníkov.</li>
+<li><b>MRP</b> (70. roky) – plánovanie materiálových požiadaviek, evidencia tovaru a zásob.</li>
+<li><b>MRP II</b> (o 10 rokov neskôr) – pribudla kontrola kvality, lepšie plánovanie a podpora účtovníctva.</li>
+<li><b>ERP</b> – boom po roku 1990. Dôvody: <b>problém roku 2000</b> (programy čítali rok 2000 ako 1900) a príliš veľa nezávislých aplikácií.</li>
+<li>Ďalej: DERP (dynamické ERP), APS, SCM.</li>
+</ol>
+
+<h3>Charakteristika ERP</h3>
+<ul>
+<li>spoločná správa databáz, moduly integrované s bezproblémovým tokom údajov,</li>
+<li>komplexné a finančne náročné, flexibilné, obsahujú najlepšie praktiky,</li>
+<li>vyžadujú časovo náročné prispôsobenie a konfiguráciu,</li>
+<li>moduly pracujú v reálnom čase (priame alebo dávkové spracovanie), vývoj smeruje k internetu.</li>
+</ul>
+
+<h3>Členenie ERP</h3>
+<table><tr><th>Typ</th><th>Výhoda</th><th>Nevýhoda</th></tr>
+<tr><td>All-in-One</td><td>vysoká integrácia, stačí väčšine firiem</td><td>nižšia detailná funkcionalita, drahé prispôsobenie</td></tr>
+<tr><td>Best-of-Breed</td><td>špičková detailná funkcionalita</td><td>ťažká koordinácia, nekonzistentné informácie, viac IT projektov</td></tr>
+<tr><td>Lite ERP</td><td>nízka cena, rýchla implementácia (malé a stredné firmy)</td><td>obmedzená funkcionalita, počet užívateľov, rozšírenie</td></tr></table>
+
+<h3>Tri hľadiská architektúry</h3>
+<p><b>1. Funkčné hľadisko – moduly:</b></p>
+<ul>
+<li><b>aplikačné</b> – funkcie pre oblasti riadenia,</li>
+<li><b>dokumentačné</b> – online dokumentácia,</li>
+<li><b>technologické a administratívne</b> – prístupové práva, evidencia operácií, počiatočné parametre,</li>
+<li><b>implementačné</b> – nasadenie v podniku,</li>
+<li><b>vývojové prostredie</b> a <b>rozhrania</b> k DB a OS.</li>
+</ul>
+<p>Moduly komunikujú <b>cez spoločnú databázu</b>: transakcia v jednom module vyvolá akciu v druhom a transakcie sú navzájom konzistentné.</p>
+<table><tr><th>Oblasť</th><th>Príklady funkcií</th></tr>
+<tr><td>Inžiniering</td><td>dokumenty, CAD rozhrania, konfigurácie</td></tr>
+<tr><td>Výroba</td><td>operačné plánovanie, kontrola zásob, KANBAN, JIT</td></tr>
+<tr><td>Predaj</td><td>vyvažovanie trhu a kapacít, plánovanie výroby</td></tr>
+<tr><td>Logistika</td><td>spoľahlivosť dodávok, distribúcia, doprava</td></tr>
+<tr><td>Ľudské zdroje</td><td>nábor, popis práce, hodnotenie, motivácia</td></tr>
+<tr><td>Kvalita</td><td>špecifikácie, inšpekcie, príčiny porúch, kalibrácia</td></tr>
+<tr><td>Financie</td><td>rozpočet, záväzky a pohľadávky, dlhodobý majetok, úvery</td></tr>
+<tr><td>Služby</td><td>inštalácia, údržba, záruky, recyklácia</td></tr></table>
+<p><b>2. Dátové hľadisko:</b></p>
+<ul>
+<li><b>kmeňové údaje</b> – základné entity: výrobky, pracovníci, zákazky, zariadenia,</li>
+<li><b>číselníky</b> – relatívne stále zoznamy a prevodníky: skladové miesta, nákladové strediská, účty,</li>
+<li><b>parametrické údaje</b> – ovplyvňujú výpočty a funkčnosť aplikácie.</li>
+</ul>
+<p><b>3. Technologické hľadisko:</b> internet, intranet, e- a m-podnikanie, OS (Windows, Unix, Linux), DBS (Oracle, MS SQL, MySQL, DB/2).</p>
+
+<h3>Prínosy</h3>
+<p>Monitoring v reálnom čase, centralizácia dát, bezpečnosť, sledovanie materiálu medzi strediskami, import a export dát, globálna integrácia (meny, jazyky), oprávnenia podľa používateľov.</p>
+<p><b>Výrobcovia:</b> SAP, Lawson, Oracle, IFS, Nexedi, Infor, ABAS, Microsoft (Dynamics AX, NAV).</p>
+
+<h3>10 tipov na zavedenie ERP</h3>
+<ol class="steps">
+<li>stanovte ciele a podľa nich vyberajte,</li><li>zvoľte správneho dodávateľa,</li><li>nepodceňte čas a zdroje,</li><li>vyberte správnych ľudí do tímu,</li><li>venujte čas školeniu <b>všetkých</b> užívateľov,</li><li>ujasnite si priority a nemeňte ich,</li><li>nepodceňujte presné údaje,</li><li>nebojte sa vyradiť staršie aplikácie,</li><li>pravidelne investujte do údržby,</li><li>funkčnosť prekonzultujte s dodávateľom <b>pred customizáciou</b>.</li>
+</ol>
+<div class="key"><b>Customizácia</b> = prispôsobenie systému individuálnym podmienkam používateľa.</div>
+</section>
+
+<section data-l="3">
+<p class="intro"><b>CRM</b> je medzifunkčná, zákaznícky orientovaná a technologicky integrovaná celopodniková stratégia zameraná na maximalizáciu vzťahov (Chen).</p>
+<dl>
+<dt>Strenitzerová</dt><dd>Interaktívny proces s cieľom optimálnej rovnováhy medzi investíciami firmy a uspokojením zákazníka, teda maximálneho zisku <b>oboch strán</b>, cez dlhodobé partnerské vzťahy.</dd>
+<dt>Dyché</dt><dd>Finančné metriky umožňujú mikro-manažment ziskovosti: oddeliť zákazníkov, ktorých si chce firma udržať, od tých, ktorých sa chce zbaviť.</dd>
+</dl>
+
+<h3>Hlavné prvky CRM</h3>
+<ul>
+<li><b>Ľudia</b> – realizujú činnosti, vytvárajú dáta.</li>
+<li><b>Obchodné procesy</b> – vlastníci procesov, KPI, miesto vstupu dát.</li>
+<li><b>Technológie</b>.</li>
+<li><b>Obsahy (dáta)</b> – základom sú „čisté dáta“.</li>
+</ul>
+
+<h3>Spektrum CRM (Payne)</h3>
+<table><tr><th>Takticky definované</th><th>Strategicky definované</th></tr>
+<tr><td>integrovaný systém na interakciu s konkrétnym zákazníkom; súvisí s predajom a službami</td><td>disciplína: získať, spracovať a udržať zákazníka; súvisí so strategickým marketingom</td></tr></table>
+
+<h3>Modely CRM</h3>
+<ul>
+<li><b>Hodnotový reťazec (Buttle):</b> <b>5 primárnych stupňov + 4 podporné podmienky</b> → cieľ <b>ziskový zákazník</b>.</li>
+<li><b>Kompetenčný model Gartner Group:</b> <b>8 stavebných kameňov</b> CRM.</li>
+</ul>
+<div class="key"><b>Pozor na zámenu:</b> Buttle = 5 + 4, Gartner = 8.</div>
+
+<h3>Stratégia CRM</h3>
+<p>Obsah: audit súčasnej pozície, segmentácia, zákaznícke ciele, metriky, stratégia kustomizácie podľa segmentov, infraštruktúra.</p>
+<p><b>Zásady:</b> riadiť ako strategický projekt, presne analyzovať súčasný stav, spolupracovať s vrcholovým manažmentom, riadiaci tím z <b>manažérov prvej línie</b>, metodika nie príliš zložitá, výrazne odlišná od konkurencie, prakticky uskutočniteľná.</p>
+
+<h3>Architektúra CRM (Gála, Pour, Toman)</h3>
+<table><tr><th>Druh</th><th>Čo robí</th></tr>
+<tr><td>Operatívne</td><td>každodenné kontakty a transakcie. Aplikácie <b>SFA</b> (práca obchodníka, kontakty, predpoveď obratu), <b>EMA</b> (kampane, sledovanie konkurencie), <b>CSS</b> (servis a podpora)</td></tr>
+<tr><td>Analytické</td><td>analyzuje dáta z operatívnej úrovne: segmentácia, analýza kampaní, predikcia správania</td></tr>
+<tr><td>Kolaboratívne</td><td>viackanálová interakcia: <b>kontaktné centrá</b>, automatické hlasové odpovede, hlas pre web</td></tr></table>
+<p><b>Prínosy kontaktných centier:</b> kratšie čakanie, informácie o stratených hovoroch, spojenie so špecialistom, kvalitná databáza.</p>
+
+<h3>CRM a podnikové procesy</h3>
+<ul>
+<li><b>Marketing:</b> distribúcia materiálov, výber cieľových zákazníkov, akvizícia, kampane, príležitosti.</li>
+<li><b>Obchod:</b> zmluvné vzťahy, prognózovanie predaja, riadenie kontaktov.</li>
+<li><b>Servis:</b> dostupnosť výrobkov, história interakcií, záručný servis, komplementárne produkty.</li>
+<li><b>Logistika:</b> dodávky, fakturácia, inkaso. <b>Financie:</b> ponuky, kontrakty, nižšie náklady na získanie zákazníka.</li>
+</ul>
+<p><b>Prínosy CRM:</b> segmentácia, skutočné prínosy a potreby zákazníkov, rozhodujúce atribúty pri kúpe, vhodné komunikačné kanály.</p>
+</section>
+
+<section data-l="4">
+<p class="intro">Podľa <b>Martiška</b> je dodávateľský reťazec skupina všetkých procesov, ktoré súvisia s tokom a premenou suroviny na výrobok, ktorý sa dostane až ku koncovému používateľovi.</p>
+
+<h3>Terminológia</h3>
+<table><tr><th>Pojem</th><th>Význam</th></tr>
+<tr><td>Dodávateľský reťazec</td><td>skupina <b>3 a viac</b> podnikov prepojených obojsmernými tokmi produktov, služieb, financií a informácií</td></tr>
+<tr><td>Základný</td><td>podnik + bezprostredný dodávateľ + bezprostredný zákazník</td></tr>
+<tr><td>Rozšírený</td><td>aj dodávatelia dodávateľov a zákazníci zákazníkov</td></tr>
+<tr><td>Dokonalý</td><td>všetci od prvotného dodávateľa po koncového zákazníka</td></tr>
+<tr><td>Orientácia na DR</td><td>systematické a strategické uplatňovanie aktivít v tokoch reťazca</td></tr>
+<tr><td>Manažment DR</td><td>implementácia tejto orientácie naprieč všetkými dodávateľmi a zákazníkmi</td></tr></table>
+
+<h3>Subjekty, procesy, úlohy</h3>
+<p><b>Subjekty:</b> zákazníci, maloobchod, veľkoobchod, distribútori a dopravcovia, výrobcovia, subdodávatelia.</p>
+<p><b>Procesy SCM:</b> riadenie vzťahov so zákazníkmi aj dodávateľmi, služby zákazníkom, riadenie požiadaviek, uspokojovanie objednávok, výrobné toky, vývoj a komercializácia výrobkov, manažment výnosov.</p>
+<p><b>Úlohy SCM:</b> návrh reťazca pre strategickú výhodu, kolaboratívne vzťahy, partnerstvo, manažment informácií, <b>odstránenie nákladov</b> z reťazca.</p>
+
+<h3>Cykly (Madleňák)</h3>
+<p>Každý cyklus funguje na rozhraní dvoch susedných úrovní reťazca.</p>
+<table><tr><th>Cyklus</th><th>Medzi kým</th><th>Podstata</th></tr>
+<tr><td>Objednávkový</td><td>zákazník ↔ maloobchod</td><td>kontakt, zaznamenanie a spracovanie objednávky; končí <b>prevzatím vrátane vlastníckych práv</b></td></tr>
+<tr><td>Doplňovací</td><td>obchod ↔ veľkoobchod</td><td>obchodník sa stáva zákazníkom; rovnováha dostupnosti a nákladov na zásoby</td></tr>
+<tr><td>Výrobný</td><td>výrobca ↔ distribútor</td><td>dopĺňanie zásob distribútora</td></tr>
+<tr><td>Dodací</td><td>výrobca ↔ dodávateľ</td><td>komponenty pre výrobu podľa plánu</td></tr></table>
+<div class="key"><b>Rozdiel dodací vs. výrobný cyklus:</b> objednávku u distribútora spúšťa <i>neurčitý</i> dopyt zákazníka. Objednávka materiálu výrobcu je <i>presne definovaná</i> v okamihu, keď sa rozhodlo o rozvrhu výroby.</div>
+
+<h3>Toky</h3>
+<ul>
+<li><b>Hmotné</b> – nové produkty k zákazníkovi; opačným smerom servis, recyklácia, likvidácia.</li>
+<li><b>Finančné</b> – platby, úvery, vlastnícke vzťahy.</li>
+<li><b>Informačné</b> – informácie o realizácii objednávok a dodávok.</li>
+</ul>
+<p>Zákazník je <b>integrálnou súčasťou</b> reťazca.</p>
+
+<h3>Ciele implementácie SCM</h3>
+<p>Nižšie výrobné náklady, kratší cyklus dodávok, vyššia flexibilita, lepšia komunikácia partnerov, <b>zníženie zásob</b>.</p>
+
+<h3>Implementácia krok za krokom</h3>
+<ol class="steps">
+<li>Zmapovať sieť partnerov, toky a kritické miesta.</li>
+<li>Dohodnúť KPI, vlastníkov procesov a dátové pravidlá.</li>
+<li>Pilotovať zlepšenie na konkrétnom produktovom toku.</li>
+<li>Vyhodnotiť efekt, škálovať a priebežne zlepšovať.</li>
+</ol>
+<div class="warn">Nemeniť naraz organizačnú štruktúru, ERP aj všetkých dodávateľov bez pilotu a rizikového plánu.</div>
+<p>Výkon SCM sa hodnotí cez <b>služby, čas, náklady aj odolnosť</b>. AI pomáha rozhodovať, ale vyžaduje kontrolu a kvalitné dáta.</p>
+</section>
+
+<section data-l="5">
+<p class="intro">Podľa <b>Madleňáka</b> znamená elektronické obchodovanie zaistenie obchodných aktivít podniku prostredníctvom rôznych informačných technológií.</p>
+
+<h3>Kategórie predajní</h3>
+<ul>
+<li><b>Podnikové</b> – predáva sám výrobca; internet je jedna z možností predaja.</li>
+<li><b>Sprostredkovateľské</b> – predávajúci nie je výrobca, s tovarom príde do styku zriedka.</li>
+</ul>
+
+<h3>Tri konfigurácie e-obchodovania</h3>
+<ul>
+<li><b>organizačná</b> – integrácia obchodných procesov vo firme aj medzi firmami,</li>
+<li><b>siete</b> – technologické a administratívne štruktúry komunikácie,</li>
+<li><b>médií</b> – zariadenia kupujúcich a predávajúcich.</li>
+</ul>
+<div class="key"><b>Pozor na zámenu trojíc:</b> e-obchod = organizačná / siete / médií. SCM toky = hmotné / finančné / informačné. CRM = operatívne / analytické / kolaboratívne. ERP hľadiská = funkčné / dátové / technologické.</div>
+
+<h3>Oblasti (kto komu predáva)</h3>
+<table><tr><th>Skratka</th><th>Vzťah</th><th>Príklad</th></tr>
+<tr><td>B2B</td><td>firma → firma</td><td>dodávka komponentov</td></tr>
+<tr><td>B2C</td><td>firma → spotrebiteľ</td><td>e-shop</td></tr>
+<tr><td>C2C</td><td>spotrebiteľ → spotrebiteľ</td><td>aukcie typu eBay, inzeráty</td></tr>
+<tr><td>C2B</td><td>jednotlivec → firma</td><td>freelancer predá fotky firme</td></tr>
+<tr><td>G2C</td><td>štát → občan</td><td>daňové priznanie online</td></tr>
+<tr><td>G2B</td><td>štát → firma</td><td>e-podanie DPH</td></tr>
+<tr><td>G2G</td><td>štát ↔ štát</td><td>spolupráca úradov</td></tr>
+<tr><td>B2E</td><td>firma → zamestnanec</td><td>firemný portál benefitov</td></tr>
+<tr><td>B2G</td><td>firma → štát</td><td>dodávka cez verejné obstarávanie</td></tr></table>
+<div class="key">Prvé písmeno = kto <b>poskytuje alebo predáva</b>, druhé = kto <b>prijíma</b>. Firma dodá ministerstvu → B2G, nie G2B.</div>
+
+<h3>Modely B2B</h3>
+<ul>
+<li><b>Seller centric</b> (orientovaný na predajcu) – napr. veľkoobchod → maloobchodníci, dealeri.</li>
+<li><b>Buyer centric</b> (e-procurement) – jeden nakupujúci, viacero dodávateľov súťaží.</li>
+<li><b>E-marketplace</b> (elektronické trhovisko) – kombinácia, funguje ako trh alebo burza.</li>
+</ul>
+<table><tr><th>Typ trhoviska</th><th>Podstata</th></tr>
+<tr><td>B2B burzy</td><td>súčasné ceny, vertikálny charakter, poplatok platí <b>predávajúci</b> z hodnoty predaja</td></tr>
+<tr><td>Transakční agenti</td><td>preberajú objednávky a <b>vystupujú v mene zákazníkov</b>; vďaka objemu lepšie vyjednávajú</td></tr>
+<tr><td>Aukcie / reverzné aukcie</td><td>aukcia: dopyt <b>zvyšuje</b> cenu. Reverzná: predávajúci musí ponúknuť prijateľnú cenu a znižovať ju</td></tr>
+<tr><td>Virtuálne nákupné centrá</td><td><b>prenájom</b> virtuálnych obchodov na jednom mieste; poplatky ako nájom alebo percentá z obratu</td></tr></table>
+
+<h3>B2C a C2C</h3>
+<p><b>B2C:</b> okamžité informácie, elektronické platby, otvorené <b>24/7</b>. Základný princíp: <b>znižovanie prevádzkovej réžie</b> (objednávka z webu ide hneď dodávateľovi).</p>
+<p><b>C2C:</b> online aukcie a elektronické inzeráty, spotrebitelia si sami propagujú tovar.</p>
+
+<h3>Bezpečnosť</h3>
+<p><b>Riziká:</b> strata súkromia, online podvody, spoľahlivosť partnerov.</p>
+<table><tr><th>Netechnické problémy</th><th>Technické problémy</th></tr>
+<tr><td>nevedomosť o bezpečnosti, nedostatočná legislatíva, funkcie digitálneho podpisu, zákon o e-podpise</td><td>bezpečné procesy, anonymita, distribuovaná dôvera, elektronický notár, súdne spory, platobné systémy, kryptografia</td></tr></table>
+</section>
+
+<section data-l="6">
+<p class="intro">Komunikačné technológie sú množina technických prostriedkov a softvéru, ktoré umožňujú komunikáciu aplikácií, strojov a ľudí na rôznych miestach. Mechanizmy sú pre používateľa <b>transparentné (skryté)</b>.</p>
+<p>Najpoužívanejšie sú verejná telefónna sieť, mobilná sieť a dátové siete. Podnik potrebuje bezpečný a spoľahlivý prenos <b>dát, videa a obrázkov a hlasu</b>.</p>
+
+<h3>Komunikačný model</h3>
+<p class="flow">odosielateľ (zámer, zakódovanie) → vyslaná správa → <b>kanál (šumy)</b> → prijímateľ (prijatá → pochopená správa) → reakcia → výsledok → spätná väzba</p>
+
+<h3>Topológie</h3>
+<p><b>Fyzická</b> = spôsob prepojenia PC. <b>Logická</b> = spôsob šírenia signálu; nezávisí od fyzickej.</p>
+<table><tr><th>Fyzická</th><th>Popis</th></tr>
+<tr><td>Zbernica (bus)</td><td>jedno hlavné vedenie, koaxiálny kábel</td></tr>
+<tr><td>Kruh (ring)</td><td>každý uzol spojený s 2 susedmi; Token Ring, FDDI, optika</td></tr>
+<tr><td>Hviezda (star)</td><td>uzly pripojené k centrálnemu prvku (hub, switch)</td></tr></table>
+<ul>
+<li><b>Logická zbernica – CSMA/CD:</b> stanica testuje médium a vysiela, iba ak je voľné.</li>
+<li><b>Token Ring:</b> vysiela len ten, kto má token; ten koluje ako „vozík“.</li>
+<li><b>Unicast</b> = jeden príjemca, <b>multicast</b> = skupina (odoslané raz), <b>broadcast</b> = všetci v lokálnej sieti.</li>
+</ul>
+
+<h3>Siete podľa vzťahov</h3>
+<ul>
+<li><b>Client-server</b> – server poskytuje služby (súborový, tlačový, poštový, www, ftp). Na jednom počítači môže bežať <b>viac serverov</b>.</li>
+<li><b>Peer-to-peer</b> – „rovný k rovnému“, každý zdieľa svoje prostriedky, bez centrálnej správy.</li>
+</ul>
+
+<h3>Adresy a protokoly</h3>
+<ul>
+<li><b>IPv4:</b> 4 osembitové čísla 0–255 oddelené bodkami (158.194.36.165).</li>
+<li><b>IPv6:</b> šestnástková sústava, skupiny oddelené dvojbodkou.</li>
+<li><b>Doménová adresa</b> – textová podoba IP adresy.</li>
+</ul>
+<table><tr><th>Protokol</th><th>Na čo</th></tr>
+<tr><td>TCP/IP</td><td>fyzický prenos paketov</td></tr><tr><td>HTTP</td><td>hypertext</td></tr>
+<tr><td>FTP</td><td>súbory</td></tr><tr><td>SMTP, POP3</td><td>e-maily</td></tr>
+<tr><td>DNS</td><td>doména ↔ IP adresa</td></tr></table>
+<p>Tri požiadavky na sieťovú komunikáciu: <b>spoľahlivosť, bezpečnosť, rýchlosť</b>.</p>
+
+<h3>Internet, intranet, extranet</h3>
+<ul>
+<li><b>Internet</b> (interconnected networks) – celosvetový systém prepojených sietí, prenáša pakety cez IP. <b>Nie je synonymum WWW</b>; WWW je iba jedna jeho služba.</li>
+<li><b>Intranet</b> – sieť jedného podniku na technológiách internetu, klient/server, chránená, pre zamestnancov.</li>
+<li><b>Extranet</b> – presahuje hranice podniku: partneri, zákazníci, dodávatelia.</li>
+</ul>
+
+<h3>Typy pripojenia</h3>
+<table><tr><th>Typ</th><th>Poznámka</th></tr>
+<tr><td>Dial-up</td><td>najstarší, pomalý, modem, obsadí linku</td></tr>
+<tr><td>ISDN</td><td>o niečo rýchlejší, nahradilo ho DSL</td></tr>
+<tr><td>DSL</td><td>DSL modem, stabilný, závisí od vzdialenosti od ústredne</td></tr>
+<tr><td>ADSL</td><td>vyššia rýchlosť, <b>telefón aj internet naraz</b></td></tr>
+<tr><td>GPRS</td><td>mobilné, platí sa <b>podľa prenesených dát</b>, pomalé</td></tr>
+<tr><td>EDGE</td><td>mobilné, spoplatnenie ako GPRS</td></tr>
+<tr><td>Wi-Fi</td><td>lacné, pásmo 2,4 GHz</td></tr>
+<tr><td>Optika</td><td><b>najkvalitnejšie</b>; problém s dostupnosťou v menších mestách</td></tr></table>
+</section>
+
+<section data-l="7">
+<p class="intro"><b>Ekonomický IS</b> (často označovaný ako ERP) reprezentuje softvérové aplikácie na zlepšenie výkonu podnikových zdrojov, najmä v oblasti <b>ekonomického plánovania, riadenia a kontroly</b>.</p>
+<ul>
+<li>slúži väčšine ekonomických a finančných procesov,</li>
+<li>musí rešpektovať <b>legislatívu štátu</b> (účtovníctvo, dane, odvody, odpisy),</li>
+<li>je <b>transakčný systém (OLTP)</b> na architektúre <b>klient/server</b>.</li>
+</ul>
+
+<h3>Finančno-ekonomické činnosti</h3>
+<table><tr><th>Činnosť</th><th>Obsah</th></tr>
+<tr><td>Finančné plánovanie</td><td>formulovanie finančných cieľov</td></tr>
+<tr><td>Finančné rozhodovanie</td><td>stratégia a operatívne rozhodovanie</td></tr>
+<tr><td>Organizovanie finančných procesov</td><td>priebežné rozhodovanie</td></tr>
+<tr><td>Finančná analýza a kontrola</td><td>pravidelné kontrolovanie</td></tr></table>
+<p><b>4 základné funkcie EkIS:</b> uchovávať údaje, zdieľať údaje, automatizovať procesy, tvoriť reporty a analýzy.</p>
+
+<h3>Údaje a väzby</h3>
+<p><b>Údajové štruktúry:</b> číselníky, kmeňové údaje, užívateľské údaje a parametre, zákaznícke údaje, údaje o partneroch, archívne údaje, parametre systému.</p>
+<table><tr><th>EkIS ako zdroj dát</th><th>EkIS ako príjemca dát</th></tr>
+<tr><td>vytvára databázy a číselníky pre CRM, SRM, MIS, e-business</td><td>aktualizuje odberateľov z CRM, dodávateľov zo SRM, objednávky z e-shopu</td></tr></table>
+
+<h3>Architektúra a funkcie</h3>
+<p><b>Moduly:</b> aplikačné, dokumentačné, technologické a správne, implementačné, kastomizačné, vývojové, moduly rozhrania.</p>
+<table><tr><th>Funkcia</th><th>Sleduje</th></tr>
+<tr><td>Hlavná kniha</td><td>aktíva a pasíva</td></tr>
+<tr><td>Kontroling</td><td>náklady a výnosy</td></tr>
+<tr><td>Cash flow</td><td>pohľadávky a záväzky</td></tr>
+<tr><td>Finančné plánovanie</td><td>riadenie zdrojov podniku</td></tr>
+<tr><td>Analýzy a reporting</td><td>výkazy pre riadenie</td></tr></table>
+
+<h3>Kontroling</h3>
+<p>Prvok riadenia, ktorý na základe <b>porovnania plán / skutočnosť</b> identifikuje chyby a nedostatky a pomáha ich korigovať. Zachytáva včasné signály neplnenia cieľov.</p>
+<p><b>Funkcie kontrolingového IS:</b> presné plánovanie, sledovanie plánov, <b>meranie odchýlok (absolútne aj percentuálne)</b>, zodpovednosť za ciele, akčné plány.</p>
+<table><tr><th>Druh</th><th>Zameranie</th></tr>
+<tr><td>Strategický</td><td>správny smer podniku podľa stratégie</td></tr>
+<tr><td>Procesný</td><td>procesy: pochopiť, zmerať, vyhodnotiť, udržať, zlepšiť</td></tr>
+<tr><td>Nákladový</td><td>financovanie, finančné toky, výpočty, analýzy</td></tr></table>
+<div class="example"><b>Príklad:</b> plán 100 000 €, skutočnosť 112 000 € → odchýlka +12 000 € (+12 %), určí sa zodpovedný a akčný plán.</div>
+
+<h3>Reporting</h3>
+<p>Komplexný systém vnútropodnikových výkazov, ktoré syntetizujú informácie na riadenie podniku a jeho jednotiek.</p>
+<ol class="steps">
+<li>identifikovať užívateľov a ich požiadavky (obsah, forma, čas),</li>
+<li>diferencovať obsah pre interných a externých,</li>
+<li>zvoliť formu (tlačená, elektronická),</li>
+<li>jednotný design, nemeniť ho príliš často,</li>
+<li>spôsob distribúcie, oddeliť a chrániť dôverné informácie,</li>
+<li>spätná väzba od adresátov.</li>
+</ol>
+<table><tr><th>Štandardný</th><th>Mimoriadny</th></tr>
+<tr><td>pravidelne (mesačne, štvrťročne, ročne), pevná štruktúra: skutočnosť, odchýlky, odhad ku koncu obdobia</td><td>na požiadanie; mimoriadny termínom alebo obsahom (analýza rizika, sortimentu)</td></tr></table>
+<p><b>Užívatelia:</b> interní (majú rozhodovacie právomoci) a externí (spolupracujúce podniky a banky, štátne orgány ako finančný úrad a Sociálna poisťovňa, verejná správa, verejnosť).</p>
+
+<h3>Klasifikácia a výber</h3>
+<ul>
+<li><b>All-in-one</b> – všetky interné procesy, vysoká integrácia, bez dodatočnej funkcionality.</li>
+<li><b>Best-of-breed</b> – špecializované pre odvetvie, detailná funkcionalita, horšia koordinácia.</li>
+<li><b>Lite ERP</b> – malé podniky, nízka cena, rýchla implementácia, obmedzenia.</li>
+</ul>
+<p><b>Parametre výberu:</b> dodávateľ a referencie, cena systému aj služieb, funkcionalita, <b>lokalizácia do SK</b>, integrácia modulov, architektúra a nároky na IT, dokumentácia, <b>nezávislý audit</b> legislatívy, štandardy a normy.</p>
+</section>
+
+<section data-l="8">
+<p class="intro"><b>PeIS</b> je usporiadaný počítačový systém zisťovania, uchovávania, spracovávania a poskytovania informácií o všetkom, čo sa týka personálnej práce. Patria k nemu aj metódy, postupy a pravidlá prístupu.</p>
+
+<h3>Personálne procesy</h3>
+<table><tr><th>Riadenie zamestnancov (riadiace)</th><th>Personalistika (podporné, administratíva)</th></tr>
+<tr><td>plánovanie a rozmiestňovanie, hodnotenie výkonnosti, motivácia a stabilizácia, vzdelávanie, meranie spokojnosti</td><td>vyhľadávanie, prijímanie, zaškolenie, pracovný čas, starostlivosť, odmeňovanie, mzdy, uvoľňovanie</td></tr></table>
+
+<h3>Funkcia, história, obsah</h3>
+<ul>
+<li><b>Základná funkcia:</b> zabezpečiť informácie pre efektívne personálne funkcie v potrebnom <b>obsahu, rozsahu, kvalite a čase</b>.</li>
+<li><b>História:</b> ručne → od 80. rokov počítače na samostatných pracoviskách → sieťovo prepojené PC.</li>
+<li><b>Obsah:</b> individuálne aj hromadné dáta, aktuálne aj historické; spracúvajú ich personálni špecialisti.</li>
+</ul>
+<p><b>Charakteristika:</b> priebežná aktualizácia <b>s dátumom</b>, dlhodobé uchovanie retrospektívnych dát, zdrojom môžu byť ankety, prepojenie s IS, <b>obmedzenie prístupu</b> k individuálnym údajom.</p>
+
+<h3>Subsystémy PeIS</h3>
+<table><tr><th>Subsystém</th><th>Príklady</th></tr>
+<tr><td>Pracovníci</td><td>osobné údaje, vzdelanie, kariéra, disciplinárne konanie</td></tr>
+<tr><td>Pracovné miesta</td><td>kategória, miesto práce, požiadavky na držiteľa, dátum aktualizácie</td></tr>
+<tr><td>Personálne činnosti</td><td>analýza práce, plánovanie, výber, hodnotenie, vzdelávanie, starostlivosť, pracovné normy</td></tr>
+<tr><td>Vonkajšie podmienky</td><td>trh práce, pracovno-právna legislatíva (Zákonník práce)</td></tr></table>
+<p><b>Prínosy:</b> rýchlejšie procesy, jednoduchšia práca personalistov, informácie aj pre ostatných vedúcich, automatizácia administratívy, nižšie náklady na rutinu.</p>
+
+<h3>e-Personalistika</h3>
+<p>Aplikácia internetových technológií do personálnych činností; špecifický odbor e-businessu. Podstata: <b>samoobsluha zamestnancov – empowerment</b>.</p>
+<table><tr><th>Architektúra</th><th>Technické riešenie</th></tr>
+<tr><td>podniková databáza (základ), podnikové aplikácie (mzdy, administratíva), samoobslužné aplikácie, <b>workflow</b> (elektronické schvaľovanie)</td><td>databázový server, komunikačný prostriedok (prenos tam a späť), klient</td></tr></table>
+<table><tr><th>Aplikácia</th><th>Kľúčová myšlienka</th></tr>
+<tr><td>e-reporting</td><td>kto má právo na informácie, spracuje si ich sám</td></tr>
+<tr><td>e-attendance</td><td>dochádzka + vykazovanie práce = nástroj riadenia výkonu</td></tr>
+<tr><td>e-recruitment</td><td>voľné miesta na internete, menej administratívy</td></tr>
+<tr><td>e-learning</td><td>vyhľadávaná metóda vzdelávania</td></tr>
+<tr><td>e-benefits</td><td>málo rozšírené, výhody sa dávajú plošne</td></tr>
+<tr><td>e-assessment</td><td><b>najcitlivejšie a najobtiažnejšie</b>, problém s akceptáciou</td></tr></table>
+
+<h3>Moderný PeIS – 3 úrovne</h3>
+<ol class="steps">
+<li><b>Jadro</b> – personálna evidencia + personálna samoobsluha.</li>
+<li><b>Personálne riadenie</b> – plánovanie miest, dochádzka, pracovná doba, absencie.</li>
+<li><b>Talent management</b> – vzdelávanie, výberové pohovory, výkonnosť, odmeňovanie, kariéra.</li>
+</ol>
+
+<h3>Ochrana osobných údajov</h3>
+<p>Úrad pre štátnu službu zaviedol pre register bezpečnostnú dokumentáciu, bezpečnostný audit, <b>externé penetračné testovanie</b> a plnenie odporúčaní auditu. E-personalistika musí byť v súlade so zákonom o ochrane osobných údajov.</p>
+</section>
+
+<section data-l="9">
+<p class="intro"><b>MkIS</b> je súbor postupov a informačných zdrojov, ktoré manažéri využívajú na získanie informácií o <b>vývoji trhu</b>. Jeho základom sú <b>informačné toky</b>.</p>
+<p><b>Marketingové procesy:</b> analýza príležitostí, vývoj stratégií, plánovanie programov, realizácia, riadenie a kontrola.</p>
+<p><b>Nástroje:</b> scenáre, GAP analýza, Ansoffova matica, segmentácia, STEEP a SWOT, faktory úspechu, životný cyklus produktu (<b>BCG</b>), podiel na trhu (<b>GE</b>), portfólio.</p>
+
+<h3>Štyri zložky MkIS</h3>
+<table><tr><th>Zložka</th><th>Čo to je</th><th>Príklad</th></tr>
+<tr><td>Interné analýzy a výpočty</td><td>predaj, náklady, zásoby z reportingovej a elektronickej bázy (OLTP)</td><td>mesačný report predaja</td></tr>
+<tr><td>Marketingové spravodajstvo</td><td>každodenné informácie o prostredí; interné (zamestnanci, obchodníci) aj externé zdroje (tlač, výročné správy)</td><td>obchodník hlási akciu konkurencie</td></tr>
+<tr><td>Marketingový výskum</td><td>interný alebo externý; spotrebitelia, výrobky, konkurencia, dodávatelia</td><td>prieskum cez agentúru</td></tr>
+<tr><td>Marketingové modelovanie</td><td>varianty budúceho vývoja podľa vstupných podmienok</td><td>„čo ak zdražíme o 5 %“</td></tr></table>
+<p><b>Obsah MkIS:</b> trh, konkurencia, kupujúci, interné marketingové (kvalita), ekonomické, dopyt, interné nemarketingové (výroba), externé marketingové (logistika).</p>
+
+<h3>Zákaznícky IS (CRM)</h3>
+<p>CRM = integrovaný prístup na <b>identifikáciu, získanie a udržanie</b> zákazníka. Cieľ: <b>pridaná hodnota pre obe strany</b>. IS CRM musí integrovať procesy, zabezpečiť tok informácií a prístup k nim. Má aplikačnú, funkčnú a technologickú architektúru.</p>
+
+<h3>Aplikačná architektúra IS CRM</h3>
+<table><tr><th>Časť</th><th>Obsah</th></tr>
+<tr><td>Komunikačná</td><td>front-office, distribučné kanály: call centrum, pobočky, obchodní zástupcovia, web, e-shop, SMS, pošta</td></tr>
+<tr><td>Operatívna</td><td><b>SFA</b> – obchodné prípady, predpoveď obratu, menej administratívy. <b>EMA</b> – segmentácia, marketingový plán, kampane cez viac kanálov. <b>CSS</b> – servis, kontaktné centrá</td></tr>
+<tr><td>Analytická</td><td><b>BI / CI</b> – lepšie porozumenie zákazníkovi; úpravy kampane v reálnom čase</td></tr></table>
+
+<h3>Funkčná architektúra – moduly</h3>
+<table><tr><th>Modul</th><th>Funkcie</th></tr>
+<tr><td>Riadenie kontaktov</td><td>pridávanie, kategorizácia, import a export, segmentácia</td></tr>
+<tr><td>Marketingové aktivity</td><td>evidencia, účinnosť, automatické e-maily a SMS</td></tr>
+<tr><td>Riadenie predaja</td><td>ponuky, objednávky, sklad, faktúry</td></tr>
+<tr><td>Služby zákazníkom</td><td>servis, support, reklamácie</td></tr>
+<tr><td>Analýza a spravodajstvo</td><td>reporting, štatistiky, pracovné výkazy</td></tr></table>
+
+<h3>Vývoj a obstaranie</h3>
+<p><b>Etapy:</b> papierová databáza → balík typu Office → správa kontaktov a času → komplexné IS CRM.</p>
+<p><b>Riešenia:</b> samostatný IS CRM, kancelárske balíky, modul komplexného IS, vlastný vývoj. <b>Obstaranie:</b> vlastný, free alebo open source, ASP/outsourcing, dodávateľsky.</p>
+
+<h3>e-CRM, PRM, SCRM</h3>
+<ul>
+<li><b>e-CRM</b> – elektronické kanály, zákazník si poslúži sám (self-service).</li>
+<li><b>PRM</b> – nadstavba CRM pre <b>zmluvných partnerov</b>, zdieľanie údajov o zákazníkoch s nimi.</li>
+<li><b>SCRM</b> – Web 2.0 + CRM. <b>Social customer</b> = zákazník posilnený informáciami z internetu. <b>Customer advocate</b> = fanúšik, ktorý firmu verejne obhajuje.</li>
+</ul>
+<p><b>Prínos IS CRM:</b> prechod od <b>produktového k zákazníckemu</b> vnímaniu, zmena myslenia, vyššia produktivita a kvalita služieb.</p>
+</section>
+
+<section data-l="10">
+<p class="intro">Výroba má zo systémového hľadiska tri subsystémy: <b>zdroje (výrobné faktory)</b> → <b>výrobný proces</b> → <b>výrobky a služby</b>.</p>
+<p><b>Požiadavky na výrobu:</b> vysoká produktivita pri malých dávkach, flexibilita, rýchle inovácie, <b>menšie sklady a zásoby</b>, lepšie využitie strojov, kvalita, krátke a presné dodávky.</p>
+<p><b>Riadenie výroby:</b> ciele, plánovanie, inovácie, príprava novej výroby (predvýrobné a konštrukčné činnosti, technologická príprava), riadenie procesu, povýrobné služby.</p>
+<p><b>Pružnosť</b> = schopnosť rýchlo a lacno sa prispôsobiť zmene výrobného programu.</p>
+
+<h3>DBR – drum, buffer, rope</h3>
+<table><tr><th>Prvok</th><th>Úloha</th></tr>
+<tr><td>Bubon</td><td>úzke miesto, nastavuje takt celej výroby</td></tr>
+<tr><td>Zásobník</td><td>časová ochrana pred nepredvídanými udalosťami</td></tr>
+<tr><td>Lano</td><td>synchronizuje výrobu podľa bubna, uvoľňuje materiál (spätná väzba)</td></tr></table>
+<p><b>Časové zásobníky:</b> pred úzkym miestom (chráni úzke miesto), <b>expedičný</b> (termín zákazky), <b>montážny</b> (ostatné komponenty pripravené vopred). Zásobník sa riadi v <b>3 zónach</b>. <b>Visual DBR</b> rozpozná úzke miesto a riadi zásobník.</p>
+<div class="example"><b>Príklad:</b> lakovňa robí 40 ks za hodinu, ostatné pracoviská 60 → lakovňa je bubon a materiál sa uvoľňuje v jej takte (lano).</div>
+
+<h3>TOC – teória obmedzení</h3>
+<p>Maximalizácia toku úzkym miestom systematickým odstraňovaním obmedzení.</p>
+<table><tr><th>Interné (podnik ich odstráni sám)</th><th>Externé</th></tr>
+<tr><td>výrobné zdroje (kapacita, financie), marketing (málo objednávok), riadenie a smernice, čas (dlhé dodávky), postoje ľudí</td><td>na čo podnik nemá priamy vplyv: suroviny, polotovary, energie</td></tr></table>
+<p><b>MSO</b> (modelovanie, simulácia, optimalizácia) je <b>najpokročilejšia</b> metóda a vychádza z disponibilných zdrojov.</p>
+
+<h3>Výrobné IS</h3>
+<p>Pracujú v <b>reálnom čase</b>, sú nadradené riadiacim systémom strojov a <b>podradené ERP</b>. Zbierajú a archivujú dáta (OLTP), spracúvajú ich štatisticky a vizualizujú.</p>
+<table><tr><th>Systém</th><th>Podstata</th></tr>
+<tr><td>MRP I</td><td>z potreby konečných výrobkov určí požiadavky na materiál; cieľ: najnižšie možné zásoby</td></tr>
+<tr><td>MRP II</td><td>Manufacturing Resource Planning – všetky výrobné zdroje + ekonomika a ľudské zdroje</td></tr>
+<tr><td>MRP III</td><td>Synchro MRP II: moduly <b>FFS</b> (Finite Forward Scheduling – dopredné rozvrhovanie s kapacitami) a <b>JIT</b></td></tr>
+<tr><td>PPS</td><td>rozplánuje objednávku pred výrobou a koordinuje ju počas výroby (plánovanie + riadenie)</td></tr>
+<tr><td>CIM</td><td>filozofia riadenia celého podniku: organizácia, technika, softvér, komponenty, kvalifikácia ľudí</td></tr>
+<tr><td>MES</td><td>dáta z technologickej úrovne v reálnom čase + spätná väzba pre operatívne riadenie</td></tr></table>
+<div class="example"><b>MRP I príklad:</b> 200 bicyklov → 400 kolies a 200 rámov.</div>
+<p><b>Od PPS sa očakáva:</b> rýchla reakcia na zákazníka, rýchle uvedenie nových výrobkov, nízke náklady, presná predpoveď materiálu, včasné odhalenie kapacitných problémov, menej rutiny, <b>stabilizácia</b> programu.</p>
+
+<h3>CIM – komponenty a ciele</h3>
+<ul>
+<li><b>Hard Automation</b> – CNC stroje, pružné systémy, roboty, senzorika, siete.</li>
+<li><b>Soft Automation</b> – CAD, CAM, CAPP, CAQ (inžinierske práce).</li>
+<li><b>Integration / Strategy</b>.</li>
+</ul>
+<p><b>Ciele:</b> nižšia materiálová a energetická náročnosť, vyššia produktivita, menšie zásoby, kratšia priebežná doba, lepšie využitie strojov, vyššia kvalita.</p>
+
+<h3>Úlohy MES (11)</h3>
+<p>prideľovanie zdrojov · krátkodobé rozvrhovanie · dispečerské riadenie · správa dokumentácie · zber údajov · riadenie pracovnej sily · riadenie kvality · riadenie procesu · riadenie údržby · <b>sledovanie produktu a genealógia</b> · analýza výkonnosti</p>
+<div class="example">Reklamácia brzdy → z ktorej šarže a z ktorého stroja? = <b>genealógia produktu</b>.</div>
+
+<h3>JIT a KANBAN</h3>
+<ul>
+<li><b>JIT</b> – výrobu iniciuje zákazník, komponenty sú „ťahané“ práve včas → nižšie náklady na skladovanie.</li>
+<li><b>KANBAN</b> – výroba na signál; karty plnia funkciu dodacieho listu.</li>
+</ul>
+<table><tr><th>Prostriedok</th><th>Funkcia</th></tr>
+<tr><td>Kanban karta</td><td>objednávka, prenos informácie</td></tr>
+<tr><td>Kanban tabuľa</td><td>základný vizuálny prvok, tu dodávateľ preberá požiadavky</td></tr>
+<tr><td>Kanban schránka</td><td>odkladanie kariet, odberateľ sem vloží požiadavky</td></tr></table>
+</section>
+
+</div>
+
+<script>
+/* Banka otázok. Prvá možnosť v poli o je vždy správna; poradie sa pri zobrazení mieša. */
+const L = {1:"PIS – úvod", 2:"ERP", 3:"CRM", 4:"SCM", 5:"E-business", 6:"Komunikačné technológie", 7:"Ekonomické IS", 8:"Personálne IS", 9:"Marketingové IS", 10:"Výrobné IS"};
+const Q = [
+// ---------- 1. PIS ----------
+[1,"V systéme je záznam „zákazka č. 4711 – 14 dní meškania“. Výrok „zákazka prekročila SLA“ je v pyramíde DIKW:",["informácia","dáta","znalosť","múdrosť"],"Dáta dostali kontext (porovnanie so SLA) → informácia. Samotné „14 dní“ sú dáta."],
+[1,"Výrok „pri dodávateľovi A dlhodobo rastie riziko meškania“ predstavuje:",["znalosť","dáta","informáciu","transakciu"],"Znalosť vzniká interpretáciou – vzory, príčiny, skúsenosť."],
+[1,"„Zmeníme plán výroby a objednáme alternatívny materiál.“ Ktorá úroveň DIKW to je?",["múdrosť / rozhodnutie","informácia","znalosť","dáta"],"Najvyššia úroveň: čo urobíme a prečo."],
+[1,"Pravidlá, roly, postupy, SLA a bezpečnostné politiky patria do komponentu IS:",["orgware","peopleware","dataware","hardvér"],"Orgware = organizačné prostriedky."],
+[1,"Dátové modely, master data, kvalita dát a metadáta patria do:",["dataware","orgware","softvéru","peopleware"],"Dataware je moderný komponent IS – dáta a ich vlastníctvo."],
+[1,"Používatelia, vlastníci procesov, analytici a vedenie sú:",["peopleware","orgware","dataware","middleware"],"Peopleware = ľudská zložka IS."],
+[1,"Proces od ponuky a objednávky zákazníka cez dodanie až po fakturáciu a platbu sa volá:",["Order-to-Cash","Procure-to-Pay","Record-to-Report","Plan-to-Produce"],"O2C – peniaze od zákazníka."],
+[1,"Proces od požiadavky na nákup cez objednávku, príjem materiálu až po úhradu faktúry dodávateľovi:",["Procure-to-Pay","Order-to-Cash","Hire-to-Retire","Plan-to-Produce"],"P2P – nákupná strana."],
+[1,"Nábor, pracovný pomer, mzdy, vzdelávanie a ukončenie pracovného pomeru pokrýva proces:",["Hire-to-Retire","Record-to-Report","Order-to-Cash","Procure-to-Pay"],"H2R – personalistika."],
+[1,"Účtovné záznamy, uzávierky, výkazy a controlling pokrýva proces:",["Record-to-Report","Plan-to-Produce","Procure-to-Pay","Hire-to-Retire"],"R2R – od záznamu po výkaz."],
+[1,"Ktorý údaj je transakčný (nie kmeňový)?",["prijatá faktúra zo 4. 11.","zákazník Novák s.r.o. a jeho IČO","kusovník výrobku X","zoznam pracovísk"],"Transakčné dáta sú udalosti: objednávka, príjemka, faktúra. Zákazník, kusovník, pracovisko sú kmeňové dáta."],
+[1,"Kedy treba začať s čistením master dát?",["pred implementáciou","až pri go-live","po spustení počas hypercare","nikdy, systém ich vyčistí sám"],"„Čistenie dát začína pred implementáciou, nie až pri go-live.“"],
+[1,"Ktorý systém sleduje a riadi výrobu na dielenskej úrovni (operácie, stroje, prestoje)?",["MES","APS","CRM","PLM"],"MES = Manufacturing Execution System."],
+[1,"Firma potrebuje pokročilé plánovanie výroby s ohľadom na kapacity, obmedzenia a termíny. Siahne po:",["APS","MES","OIS","EDI"],"APS = Advanced Planning and Scheduling."],
+[1,"Konštruktér zmenil súčiastku, ale výroba objednala materiál podľa starého kusovníka. Chýba prepojenie:",["PLM ↔ ERP","CRM ↔ ERP","BI ↔ CRM","OIS ↔ MES"],"PLM dodáva pravdivé produktové dáta, ERP ich používa na nákup a výrobu."],
+[1,"Dátový model reálneho objektu alebo procesu, ktorý umožňuje simulovať jeho správanie, je:",["digitálne dvojča","dátový sklad","kusovník","edge computing"],"Digital twin."],
+[1,"RPA (robotická automatizácia procesov) je typicky vhodná na:",["napodobnenie opakovaných krokov používateľa v starších aplikáciách bez API","návrh dátového skladu","riadenie vzťahov so zákazníkmi","fyzickú montáž na linke"],"RPA „kliká“ za používateľa tam, kde chýba API."],
+[1,"Čo treba urobiť s procesom pred jeho automatizáciou?",["zjednodušiť ho a odstrániť zbytočné kroky","automatizovať ho hneď, aby sa ušetril čas","presunúť ho do Excelu","outsourcovať ho"],"Automatizovať zlý proces = robiť chyby rýchlejšie. Postup: mapuj → zjednoduš → automatizuj → meraj."],
+[1,"Jednoduchý test kritického TPS znie:",["ak systém hodinu nefunguje, zastaví sa prevádzka?","má systém viac ako 100 používateľov?","beží systém v cloude?","generuje systém dashboardy?"],"TPS spracúva rutinné transakcie; jeho výpadok zastaví prevádzku."],
+[1,"Vedúci výroby chce mesačne vidieť plán vs. skutočnosť, odchýlky a OEE. Ide o:",["MIS","TPS","EIS","OIS"],"MIS slúži strednému manažmentu na riadenie výkonnosti."],
+[1,"Predstavenstvo skúma „čo ak vstúpime na nový trh?“ pomocou scenárov a simulácií. Použije:",["DSS","TPS","MES","RPA"],"DSS skúma „čo ak“ a „čo urobiť“; EIS hovorí „čo sa deje“."],
+[1,"Aký je rozdiel medzi EIS a DSS?",["EIS odpovedá „čo sa deje“, DSS pomáha skúmať „čo ak“","EIS je pre operátorov, DSS pre skladníkov","EIS spracúva faktúry, DSS mzdy","žiadny, sú to synonymá"],"Obidva sú pre vrcholový manažment, líšia sa otázkou."],
+[1,"Čím vyššia úroveň riadenia, tým:",["viac agregácie, externých dát a neistoty","viac detailu a rýchlej odozvy","menej externých dát","viac rutinných transakcií"],"Operátor vidí kus, manažér trend, riaditeľ riziko."],
+[1,"Ktorá funkcia NIE JE súčasťou NIST CSF 2.0?",["Encrypt","Govern","Detect","Recover"],"Funkcie: Govern, Identify, Protect, Detect, Respond, Recover."],
+[1,"Princíp najmenších oprávnení znamená:",["používateľ má iba prístup, ktorý potrebuje na svoju rolu","každý má rovnaké práva","admin práva majú všetci vedúci","prístupy sa nepridelujú, iba odoberajú"],"Least privilege – základné bezpečnostné opatrenie."],
+[1,"Ktorá regulácia je špecifická pre digitálnu odolnosť finančného sektora?",["DORA","GDPR","Data Act","AI Act"],"DORA – finančný sektor a ICT tretie strany."],
+[1,"Ktorá regulácia sa týka ochrany osobných údajov?",["GDPR","NIS2","DORA","Data Act"],"GDPR – právny základ, minimalizácia, práva dotknutých osôb."],
+[1,"Data Act (účinný od 12. 9. 2025) okrem iného:",["uľahčuje zmenu cloudového poskytovateľa","zakazuje cloud v EÚ","rieši iba osobné údaje","platí len pre banky"],"Posilňuje prístup k dátam z pripojených produktov a uľahčuje switch cloudu."],
+[1,"TCO (Total Cost of Ownership) pri výbere PIS zahŕňa:",["licencie, implementáciu, migráciu, školenia, podporu aj výpadky","iba cenu licencie","iba cenu hardvéru","iba mzdy IT oddelenia"],"Cena licencie je iba časť nákladov."],
+[1,"Gap analýza pri zavádzaní PIS:",["porovná štandard systému s požiadavkami podniku","popisuje, ako proces funguje dnes","je test zálohy","meria spokojnosť zákazníkov"],"As-is → to-be → gap → roadmapa."],
+[1,"As-is analýza popisuje:",["ako proces funguje dnes","ako má proces fungovať v budúcnosti","rozdiel medzi systémom a požiadavkami","plán nasadenia modulov"],"To-be je budúci stav."],
+[1,"UAT testovanie overuje, že:",["používatelia vedia vykonať reálne scenáre svojej práce","funkcie fungujú technicky na úrovni kódu","server zvládne záťaž","záloha sa dá obnoviť"],"„Používateľ netestuje obrazovku; testuje svoju prácu v novom procese.“"],
+[1,"Fáza hypercare nasleduje:",["hneď po go-live – stabilizácia systému","pred výberom dodávateľa","pred migráciou dát","až pri výmene systému"],"Konfigurácia → testy → školenie → go-live → hypercare."],
+[1,"Vendor lock-in znamená:",["závislosť od jedného poskytovateľa a náročný odchod","uzamknutie účtu po troch zlých heslách","šifrovanie dát dodávateľom","zmluvnú pokutu za meškanie"],"Kľúčové riziko cloudu a SaaS."],
+[1,"Pri modeli SaaS:",["dodávateľ rieši aktualizácie a infraštruktúru","podnik si musí kúpiť vlastné servery","aplikácia beží iba offline","podnik vyvíja softvér sám"],"Software as a Service – aplikácia cez internet."],
+[1,"Edge computing znamená:",["spracovanie dát bližšie k zdroju, napr. vo výrobe alebo IoT zariadení","ukladanie dát výhradne v centrálnom cloude","zálohovanie na okraj disku","tlač reportov na okraji strany"],"Znižuje latenciu pri dátach z výroby a senzorov."],
+[1,"„Každý systém posiela každý údaj každému systému iným spôsobom.“ Tento antipattern sa volá:",["point-to-point špageta","best-of-breed","lakehouse","event-driven"],"Bez integračnej stratégie je ťažké ho meniť a auditovať."],
+[1,"Prístup best-of-breed znamená:",["pre každú funkciu vybrať najlepší špecializovaný nástroj","kúpiť jeden jednotný balík od jedného dodávateľa","používať iba open-source","vyvíjať všetko interne"],"Opak je suite / all-in-one prístup."],
+[1,"Prečo nestačí iba robiť zálohy?",["zálohu treba pravidelne obnoviť v teste, inak nevieme, či je použiteľná","zálohy sú nezákonné","zálohy spomaľujú ERP","záloha nahrádza antivírus"],"Neotestovaná záloha je iba nádej."],
+[1,"Vedenie po go-live naďalej používa staré Excel tabuľky. Čo si z toho odnesú používatelia?",["že nový PIS nie je skutočná priorita","že Excel je bezpečnejší","že systém je hotový","nič, nemá to vplyv"],"Change management – podpora vedenia aj po go-live."],
+[1,"Ktorá postupnosť CRM funnelu je správna?",["lead → príležitosť → ponuka → objednávka","ponuka → lead → objednávka → príležitosť","objednávka → lead → ponuka → servis","príležitosť → objednávka → lead → ponuka"],"Lead (záujem) → príležitosť (potreba) → ponuka (cena) → zákazka v ERP → servis."],
+[1,"ETL/ELT slúži na:",["presun a transformáciu dát do dátového skladu pre reporting","šifrovanie e-mailov","riadenie robota na linke","vystavenie faktúry"],"Extract – Transform – Load."],
+[1,"Ktorá otázka patrí BI, nie ERP?",["Prečo objednávky meškajú a čo sa stane ďalej?","Aký je stav objednávky?","Koľko kusov je na sklade?","Kto schválil faktúru?"],"ERP sa pýta na stav, BI na príčiny a predikcie."],
+[1,"Ako má vzniknúť dobrý dashboard?",["najprv otázka manažéra, potom dashboard","najprv čo najviac metrík, potom otázky","skopírovať dashboard konkurencie","bez definície KPI"],"Málo metrík, jasné definície a vlastník dát."],
+[1,"EDI sa v podniku využíva najmä na:",["štandardizovanú výmenu dokumentov s partnermi (objednávky, dodacie listy, faktúry)","úpravu fotografií","videokonferencie","plánovanie dovoleniek"],"Electronic Data Interchange – menej papiera a prepisovania."],
+// ---------- 2. ERP ----------
+[2,"Systémy MRP (70. roky) slúžili primárne na:",["plánovanie materiálových požiadaviek vo výrobe","riadenie vzťahov so zákazníkmi","elektronický obchod","mzdové účtovníctvo"],"Material Requirements Planning – evidencia tovaru a plánovanie zásob."],
+[2,"Čo pribudlo v MRP II oproti MRP?",["kontrola kvality, lepšie plánovanie a podpora účtovníctva","e-shop a CRM","umelá inteligencia","cloud"],"MRP II = plánovanie výrobných zdrojov."],
+[2,"Správne poradie vývoja je:",["BOMP → MRP → MRP II → ERP","ERP → MRP → MRP II → BOMP","MRP II → MRP → ERP → BOMP","MRP → ERP → BOMP → MRP II"],"Od spracovania kusovníkov po celopodnikové plánovanie."],
+[2,"Prečo ERP zažili boom po roku 1990?",["obavy z problému roku 2000 a veľa nezávislých aplikácií","nástup sociálnych sietí","zákaz papierového účtovníctva","pandémia"],"Y2K – programy čítali rok 2000 ako 1900."],
+[2,"Malá firma chce lacné ERP s rýchlou implementáciou a nevadia jej obmedzenia funkcionality. Vyberie:",["Lite ERP","All-in-One","Best-of-Breed","MRP II"],"Lite ERP – nižšia cena, zameranie na malé a stredné firmy."],
+[2,"Hlavná nevýhoda Best-of-Breed ERP je:",["obtiažna koordinácia procesov a nekonzistentnosť informácií","nízka detailná funkcionalita","obmedzený počet používateľov","nemožnosť integrácie"],"Kombinuje sa viac riešení → viac IT projektov."],
+[2,"All-in-One ERP má výhodu:",["vysokú úroveň integrácie","špičkovú detailnú funkcionalitu pre špecifické procesy","najnižšiu cenu","žiadnu potrebu konfigurácie"],"Nevýhodou je nižšia detailná funkcionalita a nákladné prispôsobenie."],
+[2,"Ako spolu komunikujú moduly ERP?",["prostredníctvom spoločnej databázy","e-mailom medzi oddeleniami","cez USB kľúče","nekomunikujú, sú oddelené"],"Transakcia v jednom module vyvolá akciu v druhom."],
+[2,"Zoznam nákladových stredísk a skladových miest patrí v dátovej základni ERP medzi:",["číselníky","kmeňové údaje","parametrické údaje","transakčné údaje"],"Číselníky = relatívne stále zoznamy a prevodníky."],
+[2,"Údaje, ktoré ovplyvňujú rôzne výpočty a funkčnosť aplikácie, sú:",["parametrické údaje","kmeňové údaje","číselníky","archívne údaje"],"Tretia zložka dátovej základne ERP."],
+[2,"Ktoré tri hľadiská používame pri pohľade na architektúru ERP?",["funkčné, dátové, technologické","finančné, právne, personálne","fyzické, logické, sieťové","operatívne, taktické, strategické"],"Funkčné (moduly), dátové (kmeňové, číselníky, parametre), technologické (OS, DBS…)."],
+[2,"Nastavovanie prístupových práv v ERP zabezpečujú:",["technologické a administratívne moduly","dokumentačné moduly","aplikačné moduly","implementačné moduly"],"Patria sem aj počiatočné parametre a evidencia operácií."],
+[2,"KANBAN a JIT patria v ERP do funkčnej oblasti:",["Výroba","Financie","Riadenie ľudských zdrojov","Služby"],"Výroba – operačné plánovanie, kontrola zásob, KANBAN, JIT."],
+[2,"Záväzky a pohľadávky, dlhodobý majetok a úvery rieši oblasť:",["Financie","Logistika","Kvalita","Inžiniering"],"Finančný modul."],
+[2,"Customizácia ERP znamená:",["prispôsobenie systému individuálnym podmienkam používateľa","nákup licencie","migráciu dát","zálohovanie databázy"],"Tip: funkčnosť prekonzultovať s dodávateľom pred customizáciou."],
+[2,"Ktorá firma NIE JE známy výrobca ERP?",["Cisco","SAP","Oracle","IFS"],"Na prednáške: SAP, Lawson, Oracle, IFS, Nexedi, Infor, ABAS, Microsoft."],
+[2,"Microsoft Dynamics AX a NAV sú:",["ERP systémy od Microsoftu","databázové systémy","operačné systémy","CRM od SAP"],"Moduly AX: výroba, distribúcia, SCM, financie, CRM, HR…"],
+[2,"Ktorý z tipov pri zavádzaní ERP je správny?",["nebojte sa vyradiť staršie aplikácie","priority často meňte podľa nálady","školenia stačia pre vedenie","presné údaje nie sú dôležité"],"10 tipov: ciele, dodávateľ, čas, ľudia, školenia, priority, presné údaje, vyradiť staré aplikácie, údržba, konzultácia pred customizáciou."],
+[2,"Hlavnou vlastnosťou ERP je schopnosť:",["automatizovať a integrovať kľúčové procesy, funkcie a dáta celého podniku","nahradiť všetkých zamestnancov","fungovať bez databázy","slúžiť iba účtovníctvu"],"ERP nie je iba účtovníctvo."],
+// ---------- 3. CRM ----------
+[3,"Segmentácia zákazníkov, analýza kampaní a predikcia správania sú hlavné funkcie:",["analytického CRM","operatívneho CRM","kolaboratívneho CRM","ERP"],"Analytické CRM pracuje s dátami z operatívnej úrovne."],
+[3,"Kontaktné centrum s automatickými hlasovými odpoveďami je typická aplikácia:",["kolaboratívneho CRM","analytického CRM","operatívneho CRM","SCM"],"Kolaboratívne CRM = viackanálová interakcia."],
+[3,"Aplikácia SFA (Sales Force Automation) patrí do:",["operatívneho CRM","analytického CRM","kolaboratívneho CRM","MES"],"Operatívne CRM: SFA, EMA, CSS."],
+[3,"Skratka EMA v operatívnom CRM znamená:",["automatizácia marketingu (Enterprise Marketing Automation)","e-mailová archivácia","Enterprise Material Accounting","elektronické monitorovanie aktív"],"Kampane, sledovanie konkurencie."],
+[3,"CSS v operatívnom CRM označuje:",["zákaznícke služby a podporu","kaskádové štýly webu","Customer Sales Strategy","centrálny skladový systém"],"Customer Services and Support."],
+[3,"Ktorý prvok NIE JE medzi hlavnými prvkami CRM?",["kusovníky","ľudia","obchodné procesy","technológie"],"Hlavné prvky: ľudia, procesy, technológie, obsahy (dáta)."],
+[3,"Podľa Gala, Pour, Toman rozlišujeme tri druhy CRM:",["operatívne, analytické, kolaboratívne","strategické, taktické, operatívne","B2B, B2C, C2C","lokálne, cloudové, hybridné"],"Architektúra CRM."],
+[3,"Hodnotový reťazec CRM podľa Buttlera vedie ku konečnému cieľu:",["ziskový zákazník","najnižšie náklady","maximálny počet zákazníkov","nulové zásoby"],"5 primárnych stupňov + 4 podporné podmienky."],
+[3,"Koľko primárnych stupňov a podporných podmienok má Buttlerov hodnotový reťazec CRM?",["5 primárnych, 4 podporné","4 primárne, 5 podporných","8 primárnych, 0 podporných","3 primárne, 3 podporné"],"Pozor na zámenu s Gartnerom (8 stavebných kameňov)."],
+[3,"Kompetenčný model Gartner Group obsahuje:",["8 stavebných kameňov CRM","5 primárnych stupňov","4 cykly reťazca","3 konfigurácie"],"Gartner = osem."],
+[3,"Strategicky definované CRM (Payne) súvisí najmä so:",["strategickým marketingom – získať, spracovať a udržať zákazníka","výrobou na linke","mzdami","sieťovou topológiou"],"Takticky definované CRM súvisí s predajom a službami."],
+[3,"CRM bez disciplíny používateľov sa zmení na:",["neúplný adresár","dátový sklad","ERP","dokonalý reťazec"],"Kvalita CRM závisí od toho, či ľudia zapisujú dáta."],
+[3,"Prečo prepojiť CRM s ERP?",["obchodník vidí dostupnosť, cenu, platobnú disciplínu a stav dodania","aby CRM nahradilo účtovníctvo","aby zákazník videl mzdy","nie je to potrebné"],"Bez ERP obchodník sľubuje naslepo."],
+[3,"Podľa Dyché finančné metriky v CRM umožňujú:",["oddeliť zákazníkov, ktorých si chce firma udržať, od tých, ktorých sa chce zbaviť","dať všetkým rovnakú zľavu","zrušiť marketing","zvýšiť zásoby"],"Mikro-manažment ziskovosti."],
+[3,"Ktorý je prínos kontaktných centier?",["skrátenie čakania volajúcich zákazníkov","zníženie zásob materiálu","plánovanie výroby","správa kusovníkov"],"Ďalej: info o stratených hovoroch, spojenie so špecialistom, kvalitná databáza."],
+[3,"Kto má tvoriť riadiaci tím strategického projektu CRM?",["manažéri prvej línie podniku","externí študenti","iba IT oddelenie","zákazníci"],"A projekt má byť v spolupráci s vrcholovým manažmentom."],
+[3,"Ktorá zásada stratégie CRM platí?",["metodika nesmie byť príliš zložitá a stratégia musí byť uskutočniteľná","stratégia má kopírovať konkurenciu","analýza súčasného stavu nie je potrebná","stratégiu robí len marketing bez vedenia"],"Stratégia sa má výrazne odlišovať od konkurencie."],
+[3,"Prognózovanie predaja a riadenie kontaktov so zákazníkmi patria v CRM do oblasti:",["obchodných procesov","logistiky","financií","marketingu"],"Obchod: zmluvné vzťahy, prognózy, kontakty."],
+// ---------- 4. SCM ----------
+[4,"Dodávateľský reťazec tvorí skupina najmenej:",["3 podnikov","2 podnikov","5 podnikov","10 podnikov"],"3 a viac podnikov prepojených obojsmernými tokmi."],
+[4,"Podnik + bezprostredný dodávateľ + bezprostredný zákazník tvoria:",["základný dodávateľský reťazec","rozšírený dodávateľský reťazec","dokonalý dodávateľský reťazec","e-marketplace"],"Najjednoduchší typ."],
+[4,"Reťazec zahŕňajúci aj dodávateľov bezprostredných dodávateľov a zákazníkov bezprostredných zákazníkov je:",["rozšírený","základný","dokonalý","lineárny"],"Rozšírený o úroveň na každú stranu."],
+[4,"Reťazec, ktorý spája všetkých od prvotného dodávateľa po koncového zákazníka, je:",["dokonalý","rozšírený","základný","virtuálny"],"Celý reťazec end-to-end."],
+[4,"Objednávkový cyklus prebieha medzi:",["zákazníkom a maloobchodným predajcom","výrobcom a dodávateľom","výrobcom a distribútorom","dvoma dodávateľmi"],"Cykly: objednávkový, doplňovací, výrobný, dodací."],
+[4,"Obchod vystaví objednávku u veľkoobchodu, aby pokryl dopyt. Začína:",["doplňovací cyklus","objednávkový cyklus","výrobný cyklus","dodací cyklus"],"Obchodník sa tu stáva zákazníkom."],
+[4,"Výrobný cyklus prebieha medzi:",["výrobcom a distribútorom (obchodníkom)","zákazníkom a maloobchodom","výrobcom a dodávateľom","štátom a podnikom"],"Dopĺňanie zásob distribútora."],
+[4,"Výrobca objednáva komponenty od svojich dodávateľov. Ide o:",["dodací cyklus","doplňovací cyklus","objednávkový cyklus","výrobný cyklus"],"Dodací cyklus = výrobca ↔ dodávateľ."],
+[4,"Čím sa dodací cyklus líši od výrobného?",["objednávka materiálu je presne definovaná, keď sa rozhodlo o rozvrhu výroby","dopyt je vždy neurčitý","neprebiehajú v ňom informačné toky","zákazník platí vopred"],"U distribútora objednávku spúšťa neurčitý dopyt zákazníka."],
+[4,"Objednávkový cyklus končí:",["prevzatím objednávky zákazníkom vrátane vlastníckych práv","odoslaním faktúry","prijatím objednávky na webe","naskladnením u výrobcu"],"Až prevzatím."],
+[4,"Spätný hmotný tok v dodávateľskom reťazci (od zákazníka smerom k dodávateľovi) slúži na:",["servis, recykláciu alebo likvidáciu","platby","prenos objednávok","úvery"],"Nové produkty idú k zákazníkovi, opačne produkty na servis/recykláciu."],
+[4,"Platby, úvery a vlastnícke vzťahy patria do tokov:",["finančných","hmotných","informačných","energetických"],"Tri toky: hmotné, finančné, informačné."],
+[4,"Ktorý z cieľov NIE JE cieľom implementácie SCM?",["zvýšenie zásob","zníženie výrobných nákladov","skrátenie cyklu dodávok","lepšia komunikácia medzi partnermi"],"Cieľom je zníženie zásob."],
+[4,"Podľa Martiška je dodávateľský reťazec:",["skupina všetkých procesov súvisiacich s tokom a premenou suroviny na výrobok až ku koncovému používateľovi","jeden sklad a jeho regály","softvér na fakturáciu","zoznam dodávateľov v Exceli"],"Definícia SCM."],
+[4,"Ktorá úloha patrí SCM?",["odstránenie nákladov z dodávateľského reťazca","nábor zamestnancov","tvorba reklamných spotov","správa IP adries"],"Ďalej: návrh reťazca, kolaboratívne vzťahy, partnerstvo, manažment informácií."],
+// ---------- 5. E-business ----------
+[5,"Firma predáva cez e-shop koncovým spotrebiteľom. Ide o:",["B2C","B2B","C2C","B2G"],"Business to Consumer."],
+[5,"Študent predáva použitú učebnicu inému študentovi cez aukčný portál. Ide o:",["C2C","B2C","C2B","G2C"],"Consumer to Consumer – aukcie typu eBay, inzeráty."],
+[5,"Freelance fotograf predáva svoje fotografie firme do jej katalógu. Ide o:",["C2B","B2C","B2E","G2B"],"Zákazníkom je firma, predávajúcim jednotlivec."],
+[5,"Občan podáva daňové priznanie elektronicky cez štátny portál. Ide o:",["G2C","G2B","B2G","C2C"],"Government to Citizens."],
+[5,"Firma dodáva notebooky ministerstvu na základe verejného obstarávania. Ide o:",["B2G","G2B","B2B","G2G"],"Podnik dodáva štátu = Business to Government."],
+[5,"Štát poskytuje firmám elektronické podanie DPH. Ide o:",["G2B","B2G","G2C","B2B"],"Government to Business."],
+[5,"Firma cez interný portál ponúka zamestnancom benefity a služby. Ide o:",["B2E","B2B","C2B","G2G"],"Business to Employee."],
+[5,"Elektronická spolupráca dvoch štátnych úradov je:",["G2G","G2B","B2G","C2C"],"Government to Government."],
+[5,"Výrobca predáva vlastné výrobky aj cez web. Táto predajňa je:",["podniková","sprostredkovateľská","aukčná","virtuálne nákupné centrum"],"Pri sprostredkovateľskej predávajúci nie je výrobca."],
+[5,"Jeden nakupujúci vypíše dopyt a viacero dodávateľov súťaží o zákazku. Ide o B2B model:",["orientovaný na nákupcu (buyer centric, e-procurement)","orientovaný na predajcu (seller centric)","virtuálne nákupné centrum","C2C aukcia"],"Opak seller centric (veľkoobchod → maloobchodníci)."],
+[5,"Model seller centric sa používa napríklad vo vzťahu:",["veľkoobchodu k maloobchodníkom alebo dealerom","štátu k občanom","zákazníka k zákazníkovi","zamestnanca k firme"],"Orientovaný na predajcu."],
+[5,"Pri reverznej aukcii:",["predávajúci musí ponúknuť cenu prijateľnú pre kupujúceho a často ju znižovať","dopyt kupujúcich zvyšuje cenu","cena je pevná","nakupujúci platí províziu z obratu predajcu"],"Klasická aukcia: dopyt cenu zvyšuje."],
+[5,"Ktorý typ e-trhoviska preberá od zákazníkov objednávky a vystupuje v ich mene?",["transakční agenti","B2B burzy","virtuálne nákupné centrá","seller centric"],"Vďaka objemu vedia lepšie vyjednávať."],
+[5,"Virtuálne nákupné centrum zarába najmä na:",["prenájme virtuálnych obchodov predávajúcim","dražbách medzi spotrebiteľmi","štátnych dotáciách","predaji vlastných výrobkov"],"Poplatky za obdobie = ekvivalent nájmu."],
+[5,"Na B2B burze poplatok za transakciu zvyčajne platí:",["predávajúci, odvodený z hodnoty predaja","kupujúci, pevnou sumou","štát","nikto"],"Burzy majú vertikálny charakter."],
+[5,"Úspešné e-obchodovanie integruje tri konfigurácie:",["organizačnú, siete a médií","hmotnú, finančnú a informačnú","operatívnu, analytickú a kolaboratívnu","funkčnú, dátovú a technologickú"],"Pozor na zámenu s tokmi SCM a typmi CRM."],
+[5,"Ktorý problém bezpečnosti e-obchodu je NETECHNICKÝ?",["nedostatočná legislatíva","kryptografické služby","elektronické platobné systémy","anonymita"],"Netechnické: nevedomosť, legislatíva, digitálny podpis, zákon o e-podpise."],
+[5,"Medzi riziká e-commerce NEPATRÍ:",["24/7 otváracia doba","riziko online podvodov","riziko straty súkromia","riziko spoľahlivosti partnerov"],"Nepretržitá dostupnosť je výhoda B2C."],
+[5,"Základným princípom fungovania e-obchodov je:",["znižovanie prevádzkovej réžie","zvyšovanie počtu kamenných predajní","ručné spracovanie objednávok","obmedzenie otváracej doby"],"Objednávka z webu ide hneď dodávateľovi."],
+// ---------- 6. Komunikačné technológie ----------
+[6,"Topológia, v ktorej sú všetky uzly pripojené k centrálnemu prvku (switch/hub):",["hviezdicová (star)","zbernicová (bus)","kruhová (ring)","stromová bez centra"],"Najbežnejšia v dnešných LAN."],
+[6,"Topológia, kde sú uzly pripojené na jedno hlavné vedenie (koaxiálny kábel):",["zbernicová (bus)","hviezdicová","kruhová","mesh"],"Bus."],
+[6,"Uzavretý kruh, kde je každý uzol spojený s dvoma susednými, využívaný v Token Ring a FDDI:",["kruhová (ring)","hviezdicová","zbernicová","client-server"],"Často pri optických sieťach."],
+[6,"Rozdiel medzi fyzickou a logickou topológiou:",["fyzická = spôsob prepojenia PC, logická = spôsob šírenia signálu/dát","fyzická = softvér, logická = hardvér","sú to synonymá","logická platí iba pre Wi-Fi"],"Logická nezávisí od fyzickej."],
+[6,"Mechanizmus, keď stanica testuje médium a vysiela, len ak je voľné, sa volá:",["CSMA/CD","Token passing","DNS","DHCP"],"Carrier Sense Multiple Access with Collision Detection – logická zbernica."],
+[6,"V sieti Token Ring smie vysielať:",["iba stanica, ktorá vlastní token","ktokoľvek, kto príde prvý","iba server","všetci naraz"],"Token koluje ako „vozík“."],
+[6,"Údaje sa odošlú raz celej vybranej skupine počítačov. Ide o:",["multicast","unicast","broadcast","anycast"],"Unicast = jeden príjemca, broadcast = všetci v sieti."],
+[6,"Host posiela údaje všetkým v lokálnej sieti. Ide o:",["broadcast","unicast","multicast","peer-to-peer"],"Všesmerné vysielanie."],
+[6,"Sieť bez centrálnej správy, kde každá stanica zdieľa svoje prostriedky ostatným:",["peer-to-peer","client-server","extranet","Token Ring"],"„Rovný k rovnému“, každý uzol sa spravuje sám."],
+[6,"V architektúre client-server platí:",["na jednom fyzickom počítači môže bežať viac serverov","jeden server = vždy jeden počítač","klienti si navzájom zdieľajú disky bez servera","server nemôže poskytovať e-mail"],"Súborový, tlačový, poštový, www, ftp server…"],
+[6,"Ktorá IPv4 adresa je platná?",["158.194.36.165","158.194.36.256","158.194.365","158:194:36:165"],"4 osembitové čísla 0–255 oddelené bodkami."],
+[6,"IPv6 adresa sa zapisuje:",["v šestnástkovej sústave, skupiny oddelené dvojbodkou","desiatkovo, oddelené bodkami","binárne, oddelené čiarkami","ako text s doménou .sk"],"Napr. 0000:…:9EC2:24A1."],
+[6,"Protokol, ktorý prekladá doménovú adresu na IP adresu:",["DNS","FTP","SMTP","HTTP"],"Domain Name System."],
+[6,"Na prenos e-mailov sa používajú protokoly:",["SMTP a POP3","HTTP a FTP","DNS a TCP","FTP a DNS"],"HTTP = hypertext, FTP = súbory."],
+[6,"Na prenos súborov sa používa protokol:",["FTP","SMTP","POP3","DNS"],"File Transfer Protocol."],
+[6,"Intranet je:",["sieť jedného podniku na technológiách internetu, chránená pred okolím, pre zamestnancov","sieť pre komunikáciu s dodávateľmi a zákazníkmi","verejný internet","iba Wi-Fi v kancelárii"],"Architektúra klient/server."],
+[6,"Firma sprístupní dodávateľom portál na sledovanie objednávok. Ide o:",["extranet","intranet","peer-to-peer","LAN"],"Extranet presahuje hranice podniku – partneri, zákazníci, dodávatelia."],
+[6,"Ktoré tvrdenie o internete je správne?",["internet nie je synonymum pre World Wide Web","internet a WWW sú to isté","internet nepoužíva IP","internet vlastní jedna firma"],"WWW je iba jedna služba internetu."],
+[6,"Ktoré pripojenie umožňuje súčasne telefonovať aj byť na internete po telefónnej linke?",["ADSL","dial-up","EDGE","GPRS"],"ADSL je založené na DSL s vyššou rýchlosťou; linka ide naraz pre telefón aj internet. Dial-up linku počas pripojenia obsadí, EDGE a GPRS sú mobilné."],
+[6,"Najkvalitnejšie pripojenie s najlepšou rýchlosťou a stabilitou je:",["optické vlákno","dial-up","GPRS","EDGE"],"Problém býva dostupnosť v menších mestách."],
+[6,"GPRS pripojenie je typicky spoplatňované:",["podľa objemu prenesených dát","paušálne podľa rýchlosti","podľa počtu e-mailov","je zadarmo"],"Nízka rýchlosť a stabilita."],
+[6,"V komunikačnom modeli vzniká šum:",["v kanáli pri prenose správy","iba u odosielateľa pri zámere","až pri spätnej väzbe","nikdy, model ho nepozná"],"Odosielateľ → správa → kanál (šumy) → prijímateľ → reakcia → spätná väzba."],
+[6,"Tri hlavné požiadavky na sieťovú komunikáciu sú:",["spoľahlivosť, bezpečnosť, rýchlosť","farba, cena, značka","veľkosť, váha, tvar","unicast, multicast, broadcast"],"Podnik musí chrániť vnútornú aj vonkajšiu komunikáciu."]
+,
+// ---------- 1. PIS – doplnky ----------
+[1,"Podľa Molnára je informačný systém:",["súbor ľudí, technických prostriedkov a metód zabezpečujúcich zber, prenos, spracovanie a uchovanie dát pre potreby riadenia","výhradne softvér nainštalovaný na serveri","databáza bez používateľov","sieť počítačov prepojených káblami"],"Definícia zdôrazňuje ľudí + techniku + metódy (programy)."],
+[1,"Podnik kúpi drahý ERP, ale procesy a zodpovednosti za dáta nechá po starom. Čo je typický výsledok?",["drahší chaos","automatické zlepšenie procesov","nižšia potreba školení","okamžitá návratnosť investície"],"„Podnik kúpi softvér, ale nezmení procesy a dátové zodpovednosti. Výsledok: drahší chaos.“"],
+[1,"Ktorá vrstva vrstvenej architektúry PIS obsahuje procesy, roly, zodpovednosti, pravidlá a KPI?",["procesná / organizačná","aplikačná","dátová","technologická"],"Vrstvy: technologická → dátová → aplikačná → procesná/organizačná."],
+[1,"Správne poradie životného cyklu informácie v PIS je:",["vznik → zber → spracovanie → uloženie → použitie","zber → vznik → použitie → spracovanie → uloženie","spracovanie → vznik → uloženie → zber → použitie","uloženie → zber → vznik → použitie → spracovanie"],"Na konci je použitie a archivácia alebo bezpečná likvidácia."],
+[1,"Ktorý z výrokov je podľa prednášky pravdivý?",["zavedenie PIS je organizačná zmena podporená technológiou, nie nákup softvéru","zavedenie PIS je čisto IT projekt","zavedenie PIS končí dňom go-live","zavedenie PIS nevyžaduje analýzu procesov"],"Ak sa analýza procesov preskočí, implementácia zakonzervuje staré problémy."],
+// ---------- 4. SCM – doplnky ----------
+[4,"Ktorý subjekt NEVSTUPUJE do SCM podľa prednášky?",["konkurenčný podnik mimo reťazca","veľkoobchod","distribútori a dopravcovia","subdodávatelia surovín a komponentov"],"Subjekty: zákazníci, maloobchod, veľkoobchod, distribútori a dopravcovia, výrobcovia, subdodávatelia."],
+[4,"Ktorý proces patrí medzi procesy SCM?",["manažment výnosov","spracovanie miezd","elektronické hodnotenie zamestnancov","penetračné testovanie registra"],"Ďalej: riadenie vzťahov so zákazníkmi aj dodávateľmi, riadenie požiadaviek, uspokojovanie objednávok, výrobné toky, vývoj a komercializácia výrobkov."],
+[4,"Implementácia orientácie na dodávateľský reťazec naprieč všetkými dodávateľmi a zákazníkmi je:",["manažment dodávateľského reťazca","orientácia na dodávateľský reťazec","základný dodávateľský reťazec","doplňovací cyklus"],"Orientácia = postoj podniku; manažment = jej uplatnenie naprieč partnermi."],
+[4,"Prenos informácií o realizácii objednávok a dodávok zabezpečujú toky:",["informačné","hmotné","finančné","spätné hmotné"],"Tri obojsmerné toky: hmotné, finančné, informačné."],
+[4,"Podnik ide zavádzať SCM. Čo má urobiť ako PRVÉ?",["zmapovať sieť partnerov, toky a kritické miesta","naraz vymeniť ERP aj všetkých dodávateľov","rovno škálovať riešenie na celý podnik","zrušiť existujúce KPI"],"Postup: zmapovať → dohodnúť KPI a vlastníkov → pilot → vyhodnotiť a škálovať."],
+[4,"Čo sa podľa prednášky nemá meniť naraz bez pilotu a rizikového plánu?",["organizačná štruktúra, ERP aj všetci dodávatelia","iba farba obalov","iba jeden KPI","iba jeden produktový tok"],"Pilot sa robí na konkrétnom produktovom toku."],
+[4,"Výkon SCM sa podľa zhrnutia prednášky hodnotí cez:",["služby, čas, náklady aj odolnosť","iba výšku zásob","iba cenu prepravy","iba počet dodávateľov"],"SCM riadi celú sieť, nielen nákup alebo prepravu."],
+[4,"Obchodník chce mať tovar vždy na sklade, ale nechce viazať priveľa peňazí v zásobách. Ide o cieľ cyklu:",["doplňovacieho","objednávkového","výrobného","dodacieho"],"Cieľom je vyvážiť dostupnosť tovaru (konkurenčná výhoda) a úroveň zásob (náklady)."],
+// ---------- 7. Ekonomické IS ----------
+[7,"Ekonomické IS sú z technologického hľadiska:",["transakčné systémy (OLTP) postavené na architektúre klient/server","analytické systémy bez vlastnej databázy","riadiace systémy strojov v reálnom čase","kancelárske balíky na úpravu textu"],"EkIS sa často označujú ako ERP."],
+[7,"Firma nasadí lacný zahraničný EkIS, ktorý nevie počítať slovenské odvody a daňové odpisy. Ktorú základnú požiadavku na EkIS nespĺňa?",["rešpektovanie legislatívy daného štátu","podporu marketingových kampaní","elektronickú dochádzku","prepojenie s MES na dielni"],"EkIS musia rešpektovať zákony štátu: účtovníctvo, dane, odvody, odpisy."],
+[7,"Vedenie stanoví, že tržby majú budúci rok vzrásť o 8 % pri marži aspoň 12 %. Ktorá finančno-ekonomická činnosť to je?",["finančné plánovanie","finančná analýza a kontrola","organizovanie finančných procesov","finančné rozhodovanie"],"Finančné plánovanie = formulovanie finančných cieľov podniku."],
+[7,"Ekonóm každý mesiac pravidelne kontroluje, či sa plnia rozpočty jednotlivých stredísk. Ide o:",["finančnú analýzu a kontrolu","finančné plánovanie","finančné rozhodovanie","organizovanie finančných procesov"],"Analýza a kontrola = pravidelné kontrolovanie. Organizovanie = priebežné rozhodovanie, rozhodovanie = stratégia a operatíva."],
+[7,"Ktorá z možností NIE JE medzi štyrmi základnými funkciami EkIS?",["riadiť stroje na výrobnej linke","uchovávať údaje","automatizovať procesy","tvoriť reporty a analýzy"],"Štvrtá funkcia je zdieľať údaje."],
+[7,"Ktorý údaj NEPATRÍ medzi základné údajové štruktúry EkIS?",["surové signály zo senzorov stroja","číselníky","archívne údaje","údaje o partneroch"],"Ďalej: kmeňové údaje, užívateľské údaje a parametre, zákaznícke údaje, parametre systému."],
+[7,"CRM si preberá z ekonomického systému číselníky a databázu zákazníkov. EkIS tu vystupuje ako:",["zdroj dát","príjemca dát","dátový sklad","kolaboratívny modul"],"Ako zdroj dát vytvára a udržuje databázy a číselníky pre CRM, SRM, MIS, e-business."],
+[7,"E-shop pošle do ekonomického systému nové objednávky a ten si podľa nich aktualizuje údaje. EkIS je tu:",["príjemca dát","zdroj dát","kontrolingový modul","technologický modul"],"Databázu odberateľov aktualizuje z CRM, dodávateľov zo SRM, objednávky z e-shopu."],
+[7,"Z ktorého systému si EkIS podľa prednášky aktualizuje databázu dodávateľov?",["SRM","CRM","MES","e-learning"],"SRM = Supplier Relationship Management."],
+[7,"Ktorý z modulov NIE JE medzi základnými modulmi EkIS?",["výrobné moduly","kastomizačné moduly","vývojové moduly","moduly zabezpečujúce rozhranie"],"Moduly: aplikačné, dokumentačné, technologické a správne, implementačné, kastomizačné, vývojové, rozhranie."],
+[7,"Sledovanie pohľadávok a záväzkov patrí v EkIS do funkcie:",["cash flow","hlavná kniha","kontroling","reporting"],"Hlavná kniha = aktíva a pasíva, kontroling = náklady a výnosy, cash flow = pohľadávky a záväzky."],
+[7,"Evidencia aktív a pasív podniku patrí do funkcie:",["hlavná kniha","cash flow","kontroling","finančné plánovanie"],"Súvahové položky."],
+[7,"Plán nákladov strediska bol 100 000 €, skutočnosť 112 000 €. Systém ukáže odchýlku +12 000 € (+12 %), priradí zodpovedného a navrhne akčný plán. Ide o:",["kontrolingový IS","personálny IS","MES","IS CRM"],"Kontroling = porovnanie plán/skutočnosť, meranie odchýlok absolútne aj percentuálne."],
+[7,"Ako meria kontrolingový IS odchýlky?",["absolútne aj percentuálne","iba slovne","iba graficky bez čísel","odchýlky nemeria"],"Funkcie: presné plánovanie, sledovanie plánov, meranie odchýlok, zodpovednosť, akčné plány."],
+[7,"Firma chce proces vybavenia reklamácie pochopiť, zmerať, vyhodnotiť a zlepšiť. Ktorý druh kontrolingu použije?",["procesný","strategický","nákladový","marketingový"],"Procesný kontroling sa zameriava na podnikové procesy."],
+[7,"Kontroling, ktorý stráži, aby sa podnik uberal správnym smerom podľa podnikovej stratégie, je:",["strategický","procesný","nákladový","operatívny reporting"],"Vychádza z podnikovej stratégie a stanovených cieľov."],
+[7,"Kontrola finančných tokov, výpočty, analýzy a diagnózy financovania podniku patria do kontrolingu:",["nákladového","procesného","strategického","personálneho"],"Nákladový kontroling sa zaoberá financovaním podniku."],
+[7,"Každý mesiac dostane vedenie správu s pevnou štruktúrou: skutočnosť, odchýlky, analýza odchýlok, odhad ku koncu roka. Ide o:",["štandardný reporting","mimoriadny reporting","marketingové spravodajstvo","ad-hoc analýzu rizika"],"Štandardný = pravidelné intervaly, vopred stanovená štruktúra (mesačne, štvrťročne, ročne)."],
+[7,"Pred rokovaním s bankou si riaditeľ jednorazovo vyžiada analýzu rizika, ktorá sa bežne nerobí. Ide o:",["mimoriadny reporting","štandardný reporting","kontroling nákladov","hlavnú knihu"],"Mimoriadny = na požiadanie, mimoriadny termínom alebo obsahom."],
+[7,"Čo je PRVÝ krok pri návrhu systému podnikového reportingu?",["identifikovať užívateľov výkazov a analyzovať ich požiadavky","vybrať farby grafov","vytlačiť všetky dostupné výkazy","zverejniť výkazy na webe"],"Potom: diferencovať obsah, zvoliť formu, jednotný design, distribúcia, spätná väzba."],
+[7,"Ktorá zásada platí pri navrhovaní reportingu?",["používať jednotný design výkazov a príliš často ho nemeniť","meniť vzhľad výkazov každý mesiac","dať interným aj externým rovnaký obsah","distribuovať dôverné údaje spolu s ostatnými"],"Dôverné informácie treba oddeliť a chrániť."],
+[7,"Finančný úrad pri daňovej kontrole je pre reporting podniku:",["externý užívateľ – štátny orgán","interný užívateľ","spolupracujúci podnik","široká verejnosť"],"Interní majú rozhodovacie právomoci; externí vidia iba zverejňované informácie."],
+[7,"Banka, ktorá firme požičala úver, je z pohľadu reportingu:",["externý užívateľ – spolupracujúci podnik (veriteľ)","interný užívateľ s rozhodovacou právomocou","orgán verejnej správy","nie je užívateľom reportingu"],"Spolupracujúce podniky: dodávatelia, odberatelia, banky ako veritelia."],
+[7,"Cukráreň s 8 zamestnancami chce lacný ekonomický systém nasadený do týždňa, aj za cenu obmedzených funkcií a počtu používateľov. Vyberie:",["Lite ERP","All-in-one","Best-of-breed","MRP II"],"Lite ERP = odľahčená verzia pre malé podniky."],
+[7,"Pri výbere zahraničného EkIS je dôležitým parametrom:",["úroveň lokalizácie do slovenského jazyka","farba loga dodávateľa","počet sledovateľov dodávateľa na sociálnych sieťach","vzdialenosť sídla dodávateľa od letiska"],"Ďalej: dodávateľ a referencie, cena, funkcionalita, integrácia, architektúra, dokumentácia, audit, štandardy."],
+[7,"Ako overí podnik pri výbere EkIS, či systém spĺňa legislatívne požiadavky?",["nezávislým auditom systému","sľubom obchodníka dodávateľa","počtom modulov","cenou licencie"],"Nezávislý audit je jeden z parametrov výberu."],
+// ---------- 8. Personálne IS ----------
+[8,"Spracovanie miezd patrí medzi:",["personalistiku – podporné administratívne procesy","riadenie zamestnancov – riadiace procesy","talent management","e-assessment"],"Personalistika = dôraz na administratívu."],
+[8,"Hodnotenie výkonnosti zamestnancov patrí medzi:",["riadiace procesy (riadenie zamestnancov)","podporné procesy (personalistika)","marketingové procesy","výrobné procesy"],"Riadiace: plánovanie a rozmiestňovanie, hodnotenie, motivácia, vzdelávanie, meranie spokojnosti."],
+[8,"Ktorý proces je podporný (personalistika), nie riadiaci?",["riadenie pracovného času","motivácia a stabilizácia zamestnancov","meranie spokojnosti zamestnancov","plánovanie ľudských zdrojov"],"Personalistika: vyhľadávanie, prijímanie, zaškolenie, pracovný čas, starostlivosť, odmeňovanie, mzdy, uvoľňovanie."],
+[8,"Personálny IS je:",["usporiadaný počítačový systém zisťovania, uchovávania, spracovávania a poskytovania informácií o personálnej práci","systém na plánovanie materiálu vo výrobe","súbor marketingových kampaní","sieť na prenos súborov"],"Súčasťou sú aj metódy, postupy a pravidlá prístupu."],
+[8,"Základná funkcia PeIS je:",["zabezpečiť informácie pre efektívne personálne funkcie v potrebnom obsahu, rozsahu, kvalite a čase","nahradiť personalistov softvérom","generovať faktúry zákazníkom","riadiť zásoby materiálu"],"Napomáha efektívnemu riadeniu ľudských zdrojov."],
+[8,"Ako sa vyvíjalo spracovanie personálnych informácií?",["ručne → počítače na samostatných pracoviskách (od 80. rokov) → sieťovo prepojené PC","sieť → ručne → samostatné PC","od začiatku iba cloud","samostatné PC → ručne → sieť"],"Fáza personálnej administratívy bola ručná."],
+[8,"Personalistka zmení zamestnancovi pracovné zaradenie. Čo musí PeIS evidovať okrem novej hodnoty?",["dátum aktualizácie","nič, stará hodnota sa jednoducho prepíše bez stopy","iba meno zamestnanca","iba číslo kancelárie"],"Údaje sa aktualizujú priebežne s dátumom a dlhodobo sa uchovávajú aj retrospektívne dáta."],
+[8,"Prečo nemá každý vedúci v PeIS vidieť mzdy a disciplinárne konania všetkých zamestnancov?",["PeIS obmedzuje prístup k niektorým individuálnym údajom","lebo PeIS tieto údaje neeviduje","lebo mzdy patria iba do CRM","lebo vedúci nemajú žiadny prístup do PeIS"],"Charakteristika PeIS: obmedzenie prístupu k individuálnym údajom."],
+[8,"Čo môže byť podľa prednášky zdrojom informácií v PeIS?",["aj ankety organizované medzi zamestnancami","iba papierové zmluvy","iba údaje od zákazníkov","iba dáta zo strojov"],"Charakteristika: ankety, prepojenie s internými aj externými IS."],
+[8,"PeIS poskytuje údaje:",["individuálne aj hromadné, aktuálne aj historické","iba hromadné štatistiky","iba aktuálne, históriu maže","iba údaje o uchádzačoch"],"Hromadné dáta slúžia napr. na štatistiky."],
+[8,"Zákonník práce a štrukturálne charakteristiky trhu práce patria do subsystému PeIS:",["informácie o vonkajších podmienkach","informácie o pracovníkoch","informácie o pracovných miestach","informácie o personálnych činnostiach"],"Subsystémy: pracovníci, pracovné miesta, personálne činnosti, vonkajšie podmienky."],
+[8,"Kategória pracovného miesta a požiadavky na jeho držiteľa patria do subsystému:",["informácie o pracovných miestach","informácie o pracovníkoch","informácie o vonkajších podmienkach","informácie o personálnych činnostiach"],"Patrí sem aj miesto výkonu práce a dátum aktualizácie."],
+[8,"Údaje o vzdelaní, doterajšej kariére a disciplinárnom pokračovaní patria do subsystému:",["informácie o pracovníkoch","informácie o pracovných miestach","informácie o vonkajších podmienkach","informácie o trhu práce"],"Aj osobné identifikačné údaje a kvalifikácia."],
+[8,"Pracovné normy, oblasť hodnotenia a vzdelávania patria do subsystému:",["informácie o personálnych činnostiach","informácie o pracovníkoch","informácie o vonkajších podmienkach","informácie o pracovných miestach"],"Aj analýza práce, plánovanie, získavanie a výber, starostlivosť o pracovníkov."],
+[8,"Zamestnanec si sám cez portál opraví adresu, pozrie výplatnú pásku a požiada o dovolenku bez personalistu. Tento princíp sa volá:",["samoobsluha – empowerment","outsourcing personalistiky","talent management","e-recruitment"],"Podstata e-personalistiky = rozšírenie IS o samoobslužné princípy."],
+[8,"E-personalistika je:",["špecifický odbor e-businessu pre riadenie ľudského kapitálu","modul MES na dielni","synonymum pre mzdové účtovníctvo","papierová evidencia zamestnancov"],"Aplikácia internetových technológií do personálnych činností."],
+[8,"Žiadosť o dovolenku elektronicky schváli vedúci a systém ju automaticky posunie personálnemu oddeleniu, bez papiera. Ktorá časť architektúry e-personalistiky to zabezpečuje?",["riadenie pracovných tokov – workflow","podniková databáza","podnikové aplikácie personálneho riadenia","komunikačný prostriedok"],"Workflow = elektronické schvaľovanie požiadaviek zamestnanca."],
+[8,"Čo tvorí základ architektúry e-personalistiky?",["podniková databáza","samoobslužný kiosk","e-learningový kurz","mzdová páska"],"Ďalej: podnikové aplikácie, samoobslužné aplikácie, workflow."],
+[8,"V technickom riešení e-personalistiky dopravuje informácie tam i späť medzi serverom a užívateľom:",["komunikačný prostriedok","databázový server","klient","workflow"],"Technické riešenie: databázový server, komunikačný prostriedok, klient."],
+[8,"Zamestnanci si v systéme prezerajú svoju dochádzku a dopĺňajú do nej, na čom pracovali. Systém slúži aj ako nástroj riadenia výkonu. Ide o:",["e-attendance","e-benefits","e-recruitment","e-learning"],"E-dochádzka nie je iba záznam prítomnosti."],
+[8,"Firma zverejní voľné pracovné miesta na internete a životopisy prijíma online. Ide o:",["e-recruitment","e-assessment","e-reporting","e-attendance"],"Elektronický nábor racionalizuje administratívu."],
+[8,"Ktorá aplikácia e-personalistiky je podľa prednášky najcitlivejšia a najobtiažnejšia?",["e-assessment (elektronické hodnotenie)","e-learning","e-recruitment","e-reporting"],"Problém je akceptácia líniovými manažérmi a zamestnancami."],
+[8,"Prečo zatiaľ nie sú e-benefits veľmi rozšírené?",["mnoho zamestnávateľov ponúka výhody plošne","sú zakázané zákonom","nedajú sa naprogramovať","zamestnanci o výhody nemajú záujem"],"Zamestnanec chce vidieť svoju bilanciu výhod a čerpať ich, keď potrebuje."],
+[8,"Každý, kto má právo na určité personálne informácie, si ich môže individuálne spracovať. Ide o:",["e-reporting","e-benefits","e-attendance","e-assessment"],"Elektronické výkazníctvo."],
+[8,"V modernom PeIS tvorí JADRO:",["personálna evidencia zamestnancov a personálna samoobsluha","vzdelávanie a kariérny rast","plánovanie pracovnej doby a absencie","výberové pohovory a odmeňovanie"],"Tri úrovne: jadro → personálne riadenie → talent management."],
+[8,"Firma zavádza modul na výberové pohovory, riadenie výkonnosti a plánovanie kariéry. Ktorú úroveň moderného PeIS rozširuje?",["Talent Management","jadro","personálne riadenie zamestnancov","e-reporting"],"Talent management: vzdelávanie, pohovory, výkonnosť, odmeňovanie, kariéra."],
+[8,"Evidencia dochádzky, plánovanie pracovnej doby a sledovanie absencií patria do úrovne:",["personálne riadenie zamestnancov","jadro","talent management","vonkajšie podmienky"],"Patrí sem aj plánovanie pracovných miest."],
+[8,"Ktoré opatrenie zaviedol Úrad pre štátnu službu na ochranu osobných údajov v registri?",["externé penetračné testovanie registra","zverejnenie registra na internete","zrušenie bezpečnostného auditu","presun registra do Excelu"],"Aj bezpečnostná dokumentácia, bezpečnostný audit a plnenie jeho odporúčaní."],
+[8,"Ktorá z možností je prínosom PeIS?",["informácie v PeIS slúžia aj ostatným vedúcim pracovníkom","úplné odstránenie personálneho oddelenia","neobmedzený prístup všetkých k mzdám","zrušenie ochrany osobných údajov"],"Ďalej: zrýchlenie procesov, automatizácia administratívy, nižšie náklady na rutinu."],
+// ---------- 9. Marketingové IS ----------
+[9,"Marketingový IS je:",["súbor postupov a informačných zdrojov, ktoré manažéri využívajú na získanie informácií o vývoji trhu","systém na výpočet miezd","riadiaci systém robota","databáza kusovníkov"],"Základom MkIS sú informačné toky."],
+[9,"Čo je základom marketingového informačného systému?",["informačné toky","kusovníky","kanban karty","mzdové listy"],"Toky v internom aj externom prostredí podniku."],
+[9,"Ktorý z nástrojov NIE JE medzi marketingovými nástrojmi z prednášky?",["KANBAN","Ansoffova matica","SWOT analýza","GAP analýza"],"KANBAN patrí do výroby."],
+[9,"Na analýzu životného cyklu produktu sa podľa prednášky používa napríklad:",["BCG matica","GE matica","Ansoffova matica","DBR"],"GE matica je uvedená pri analýze podielu na trhu."],
+[9,"Marketér skúma vplyvy prostredia: sociálne, technologické, ekonomické, ekologické a politické. Používa:",["STEEP analýzu","BCG maticu","KANBAN","MRP"],"STEEP aj SWOT patria k mapovaniu a vytyčovaniu."],
+[9,"Mesačný report predaja, nákladov a zásob vytiahnutý z transakčného systému (OLTP) patrí do časti MkIS:",["interné analýzy a výpočty","marketingový výskum","marketingové spravodajstvo","marketingové modelovanie"],"Získavajú sa z reportingovej a elektronickej bázy podniku."],
+[9,"Obchodný zástupca každý deň hlási, čo počul od zákazníkov o novej akcii konkurencie. Ide o:",["marketingové spravodajstvo","marketingový výskum","interné analýzy a výpočty","marketingové modelovanie"],"Spravodajstvo = každodenné informácie o vývoji marketingového prostredia."],
+[9,"Firma objedná u agentúry dotazníkový prieskum spotrebiteľov. Ide o:",["marketingový výskum realizovaný externe (dodávateľsky)","marketingové spravodajstvo","interné analýzy","marketingové modelovanie"],"Výskum môže byť interný alebo externý; skúma spotrebiteľov, výrobky, konkurenciu, dodávateľov…"],
+[9,"Manažér chce vidieť varianty vývoja predaja pri zdražení o 3 %, 5 % a 10 %. Použije:",["marketingové modelovanie","marketingové spravodajstvo","štandardný reporting","interné výpočty zásob"],"Modelovanie vytvára varianty budúceho vývoja podľa zadaných podmienok."],
+[9,"Ktorý zdroj marketingového spravodajstva je EXTERNÝ?",["výročné správy a reklama konkurencie","vlastný výskum a vývoj","obchodný personál","zamestnanci"],"Externé: dodávatelia, zákazníci, tlač, reklama, výročné správy."],
+[9,"Čím sa marketingový výskum NEZAOBERÁ podľa prednášky?",["spracovaním miezd zamestnancov","spotrebiteľmi","konkurenciou","technickým rozvojom"],"Aj výrobky, dodávatelia, vlastné výrobné možnosti."],
+[9,"Informácie o kvalite vlastných výrobkov sú v obsahu MkIS:",["interné marketingové informácie","externé marketingové informácie","informácie o dopyte","ekonomické informácie"],"Interné nemarketingové = napr. výroba; externé marketingové = napr. logistika."],
+[9,"Údaje o kapacite výroby sú v obsahu MkIS:",["interné informácie nemarketingového charakteru","interné marketingové informácie","informácie o konkurencii","externé marketingové informácie"],"Príklad z prednášky: výroba."],
+[9,"Zákaznícky IS je postavený na koncepcii:",["CRM – integrovaný prístup na identifikáciu, získanie a udržanie zákazníka","MRP – plánovanie materiálu","DBR – bubon, zásobník, lano","PPS – plánovanie výroby"],"IS CRM = integrácia IKT do budovania vzťahov so zákazníkmi."],
+[9,"Cieľom CRM v podniku je:",["poskytnúť pridanú hodnotu obom stranám vzťahu","maximalizovať zisk iba podniku na úkor zákazníka","znížiť počet zákazníkov","nahradiť marketing výrobou"],"CRM ovplyvňuje zákazníkov, zavádza vzťahový marketing, riadi vzťahy."],
+[9,"Aby bol IS CRM efektívny, musí:",["integrovať procesy, zabezpečiť tok informácií medzi nimi a prístup k relevantným informáciám","fungovať izolovane od ostatných IS","pracovať iba s papierovými kartami","zverejniť všetky údaje o zákazníkoch"],"IS CRM má aplikačnú, funkčnú a technologickú architektúru."],
+[9,"Firma komunikuje so zákazníkmi cez call centrum, pobočky, obchodných zástupcov, e-shop a SMS. Ktorú časť aplikačnej architektúry IS CRM to zastrešuje?",["komunikačnú časť","analytickú časť","technologickú architektúru","funkčný modul riadenia kontaktov"],"Komunikačná časť riadi distribučné kanály (front-office)."],
+[9,"Obchodník v CRM vidí, v akom štádiu je obchodný prípad, a systém predpovedá obrat. Ide o aplikáciu:",["SFA","EMA","CSS","PRM"],"SFA = Sales Force Automation."],
+[9,"Hlavnou úlohou aplikácií SFA je:",["odstrániť administratívu obchodníkov – raz vložené údaje sa premietnu do ďalších krokov","rozvrhovať výrobu na strojoch","spracovať mzdy","riadiť dochádzku"],"Obchodník nemusí ten istý údaj zapisovať viackrát."],
+[9,"Segmentácia zákazníkov, tvorba marketingového plánu a analýza trendov patria do aplikácie:",["EMA","SFA","CSS","MES"],"EMA zvyšuje mieru akceptovaných ponúk a návratnosť kampaní."],
+[9,"EMA sa najčastejšie využíva na:",["marketingové kampane cez viacero obchodných kanálov","rozvrhovanie výroby","spracovanie miezd","správu kusovníkov"],"Analytické funkcie EMA odkrývajú skryté vzťahy v obchodnom styku."],
+[9,"Klasické telefonické servisné linky sa menia na kontaktné centrá integrujúce rôzne kanály. Týka sa to aplikácie:",["CSS","SFA","EMA","BI"],"CSS = Customer Service and Support."],
+[9,"Počas kampane sa výsledky analýz v reálnom čase premietajú do jej úprav podľa aktuálnych preferencií zákazníkov. Ide o:",["analytickú časť IS CRM (BI / CI)","komunikačnú časť","SFA","riadenie kontaktov"],"BI = Business Intelligence, CI = Customer Intelligence."],
+[9,"Generovanie ponúk, príjem objednávok, komunikácia so skladom a odosielanie faktúr patria do modulu IS CRM:",["riadenie predaja","riadenie kontaktov","riadenie marketingových aktivít","analýza a spravodajstvo"],"Funkčná architektúra = modulová stránka IS CRM."],
+[9,"Riadenie reklamácií patrí do modulu IS CRM:",["riadenie služieb zákazníkom","riadenie predaja","riadenie kontaktov","riadenie marketingových aktivít"],"Servis, support, výpisy, reklamácie."],
+[9,"Import a export klientov, ich kategorizácia a segmentácia patria do modulu:",["riadenie kontaktov","riadenie predaja","analýza a spravodajstvo","riadenie služieb zákazníkom"],"Pridávanie, kategorizácia a vyhľadávanie kontaktov."],
+[9,"Automatické rozosielanie e-mailov a SMS a sledovanie účinnosti marketingu patria do modulu:",["riadenie marketingových aktivít","riadenie kontaktov","riadenie predaja","riadenie služieb zákazníkom"],"Evidencia a automatizácia marketingových aktivít."],
+[9,"Správne poradie vývojových etáp IS CRM je:",["papierová databáza → balík typu Office → správa kontaktov a času → komplexné IS CRM","komplexné IS CRM → Office → papier → správa kontaktov","Office → papier → komplexné IS CRM → správa kontaktov","správa kontaktov → papier → Office → komplexné IS CRM"],"Vývoj od papiera po komplexné riešenie."],
+[9,"Malá firma bez IT oddelenia si chce CRM iba prenajať a prevádzku nechať na poskytovateľovi. Ktorý spôsob obstarania to je?",["ASP / outsourcing IS CRM","vlastný vývoj IS CRM","papierová databáza","modul MES"],"Obstaranie: vlastný, free/open source, ASP/outsourcing, dodávateľsky."],
+[9,"Zákazník si sám cez internet zmení tarifu a stiahne faktúru bez kontaktu s operátorom. Ide o prvok:",["e-CRM (self-service)","PRM","SFA","kolaboratívneho výskumu"],"e-CRM = využitie elektronických kanálov v CRM."],
+[9,"Výrobca softvéru predáva cez sieť zmluvných predajcov a zdieľa s nimi údaje o zákazníkoch. Ktorý systém to podporuje?",["PRM (Partner Relationship Management)","SCRM","EMA","PPS"],"PRM je nadstavba CRM pre činnosti so zmluvnými partnermi."],
+[9,"Zákazník, ktorý je s firmou taký spokojný, že ju verejne bráni a šíri o nej pozitívne informácie, je:",["customer advocate","social customer","lead","transakčný agent"],"Social customer = zákazník posilnený informáciami z internetu a sociálnych sietí."],
+[9,"Sociálne CRM (SCRM) spája:",["oblasti Webu 2.0 a klasické CRM","MRP a JIT","ERP a MES","EDI a FTP"],"Napr. zákazníci si navzájom pomáhajú, podieľajú sa na vývoji produktov."],
+[9,"Ktoré využitie NIE JE typické pre SCRM aplikácie?",["výpočet miezd zamestnancov","zákazníci si navzájom pomáhajú","zachytenie nepriamej spätnej väzby zo sociálnych sietí","spoločné využívanie nápadov na inovácie"],"Aj šírenie povedomia o značke a hodnotenia od zákazníkov."],
+[9,"Hlavným prínosom IS CRM pre podnik je:",["prechod od produktového k zákazníckemu vnímaniu","prechod od zákazníckeho k produktovému vnímaniu","zníženie kvality služieb","zrušenie obchodného oddelenia"],"Aj zmena myslenia zamestnancov, vyššia produktivita, kvalita služieb."],
+// ---------- 10. Výrobné IS ----------
+[10,"Zo systémového hľadiska má výroba tri subsystémy:",["zdroje (výrobné faktory), výrobný proces, výrobky / služby","nákup, predaj, marketing","hardvér, softvér, peopleware","objednávka, faktúra, platba"],"Výrobný proces mení vstupy (zdroje) na výrobok alebo službu."],
+[10,"Energia, stroje, výrobné plochy a pracovné prostredie patria do subsystému výroby:",["zdroje / výrobné faktory","výrobný proces","výrobky a služby","povýrobné služby"],"Patria sem aj pracovníci a materiál."],
+[10,"Ktorá z požiadaviek NIE JE požiadavkou kladenou na modernú výrobu?",["zväčšovanie skladov a zásob materiálu","vysoká produktivita pri malých dávkach","krátke a presné časy dodávok","flexibilita sortimentu podľa zákazníka"],"Požaduje sa redukcia veľkosti skladu a stavu zásob."],
+[10,"Predvýrobné, konštrukčné činnosti a technologická príprava patria do:",["prípravy novej výroby","povýrobných služieb","riadenia výrobného procesu","tvorby výrobných cieľov"],"Súčasť riadenia výroby."],
+[10,"Pružnosť výrobného systému je:",["schopnosť rýchleho a ľahkého prispôsobenia sa zmene výrobného programu","schopnosť vyrábať stále rovnaký výrobok","veľkosť výrobnej haly","počet zamestnancov vo výrobe"],"Ľahko = relatívne málo času a nákladov."],
+[10,"Lakovňa zvládne 40 kusov za hodinu, všetky ostatné pracoviská 60. Podľa lakovne sa nastaví takt celej výroby. V metóde DBR je lakovňa:",["bubon (drum)","zásobník (buffer)","lano (rope)","expedičný zásobník"],"Bubon rozvrhuje činnosť obmedzeného zdroja (úzkeho miesta)."],
+[10,"Materiál sa do výroby uvoľňuje iba v tempe, ktoré zvládne úzke miesto. Ktorý prvok DBR to zabezpečuje?",["lano (rope)","bubon (drum)","zásobník (buffer)","kanban schránka"],"Lano synchronizuje operácie podľa taktu bubna (spätná väzba)."],
+[10,"Časová rezerva, ktorá chráni výrobu pred nepredvídateľnými udalosťami, je v DBR:",["zásobník (buffer)","bubon","lano","kanban tabuľa"],"Ide o časový zásobník."],
+[10,"Ktorý časový zásobník chráni dodržanie termínu zákazky?",["expedičný zásobník","zásobník pred úzkym miestom","montážny zásobník","skladový zásobník surovín"],"Expedičný = termín zákazky."],
+[10,"Na montáži sa stretajú diely z úzkeho miesta s ostatnými dielmi. Aby montáž nečakala na tie ostatné, používa sa:",["montážny zásobník","expedičný zásobník","zásobník pred úzkym miestom","lano"],"Ostatné komponenty musia byť pripravené v predstihu."],
+[10,"Na koľko zón sa delí časový zásobník pri jeho riadení?",["3","2","4","5"],"Manažér monitoruje priebeh plnenia objednávky v čase."],
+[10,"Aplikácia, ktorá rozpozná úzke miesto, stanoví termín výdaja materiálu a riadi zásobník, je:",["Visual DBR","SFA","e-attendance","EMA"],"Vytvára aj scenáre a pomáha odstraňovať problémy."],
+[10,"TOC (Theory of Constraints) sa snaží o:",["maximalizáciu toku úzkym miestom systematickým odstraňovaním obmedzení","maximalizáciu zásob","odstránenie všetkých strojov","výpočet miezd"],"Teória obmedzení vo výrobe a logistike."],
+[10,"Firma má voľné kapacity strojov, pretože nemá dosť objednávok. Podľa TOC ide o:",["interné obmedzenie v marketingu","externé obmedzenie","interné obmedzenie vo výrobných zdrojoch","obmedzenie v postojoch ľudí"],"Interné = podnik ho vie odstrániť sám."],
+[10,"Interná smernica vyžaduje päť podpisov na každú drobnú objednávku náradia, preto výroba stojí. Podľa TOC ide o obmedzenie:",["interné – v riadení, smerniciach a organizovaní","externé – v surovinách","interné – v marketingu","externé – v energiách"],"Pravidlá, ktoré bránia ľuďom robiť veci rýchlejšie a lepšie."],
+[10,"Dodávateľ energie obmedzí dodávky pre celý región. Podľa TOC ide o:",["externé obmedzenie","interné obmedzenie v čase","interné obmedzenie v postojoch ľudí","interné obmedzenie v marketingu"],"Externé = podnik naň nemá priamy vplyv (suroviny, polotovary, energie)."],
+[10,"Dodacia lehota je taká dlhá, že zákazníci odchádzajú ku konkurencii. Ide o interné obmedzenie:",["v čase","v marketingu","v postojoch ľudí","vo financiách"],"Čas dodávky alebo prípravy výroby je príliš dlhý."],
+[10,"Najpokročilejšia riadiaca výrobná metóda, ktorá kombinuje modelovanie, simuláciu a optimalizáciu, je:",["MSO","DBR","KANBAN","MRP I"],"MSO vychádza z nadefinovaných disponibilných zdrojov podniku."],
+[10,"Kde stoja výrobné IS v hierarchii podniku?",["nad riadiacimi systémami strojov a liniek, pod celopodnikovými IS ako ERP","nad ERP a pod CRM","úplne mimo podnikových IS","pod riadiacimi systémami strojov"],"VIS pracujú v reálnom čase, monitorujú a bilancujú výrobu."],
+[10,"Na budúci týždeň treba vyrobiť 200 bicyklov. Systém z toho vypočíta potrebu 400 kolies a 200 rámov a navrhne objednávky. Ide o:",["MRP I","CRM","PeIS","EMA"],"MRP určuje z potreby konečných výrobkov primárne požiadavky na ich výrobu."],
+[10,"Ktorý z cieľov MRP I systémov je správny?",["udržiavať najnižšiu možnú úroveň zásob","maximalizovať zásoby pre istotu","riadiť marketingové kampane","spracovať personálnu agendu"],"Ďalej: presne určiť potreby, zaručiť dostupnosť materiálu, plánovať a rozvrhovať dodávky."],
+[10,"MRP II (Manufacturing Resource Planning) oproti MRP I:",["plánuje všetky výrobné zdroje a integruje aj ekonomiku a ľudské zdroje","plánuje iba jeden materiál","slúži iba na e-shop","nemá žiadny vzťah k výrobe"],"Vznikol rozšírením MRP I."],
+[10,"Systémy označované ako Synchro MRP II alebo MRP III pridali moduly:",["Finite Forward Scheduling (FFS) a Just In Time (JIT)","SFA a EMA","e-learning a e-benefits","EDI a FTP"],"FFS = dopredné rozvrhovanie s uvažovaním kapacít."],
+[10,"Systém, ktorý rozplánuje prijatú objednávku zákazníka pred výrobou a koordinuje jej priebeh počas výroby, je:",["PPS","CRM","PRM","EkIS"],"PPS rieši dve oblasti: plánovanie výroby a riadenie výroby."],
+[10,"Ktorá úloha patrí PPS?",["časové a kapacitné plánovanie výroby","segmentácia zákazníkov","elektronický nábor","vedenie hlavnej knihy"],"Aj správa údajov, množstvo materiálu, riadenie a monitorovanie objednávok."],
+[10,"Čo podnik NEOČAKÁVA od PPS?",["destabilizáciu výrobného programu","rýchlu reakciu na požiadavky zákazníka","precíznu predpoveď materiálových požiadaviek","odbremenenie od rutinných činností"],"Očakáva sa naopak stabilizácia výrobného programu."],
+[10,"CIM (Computer Integrated Manufacturing) je:",["nová filozofia riadenia celého podniku vrátane organizácie, techniky, softvéru a kvalifikácie personálu","jeden konkrétny CNC stroj","modul na mzdy","protokol na prenos súborov"],"Nasadenie IS/IKT do všetkých výrobných a inžinierskych činností."],
+[10,"CNC stroje, roboty, senzorika a pružné montážne systémy patria v CIM do:",["Hard Automation","Soft Automation","Integration / Strategy","PPS"],"Hard = automatizácia výrobných systémov."],
+[10,"Konštruktér kreslí v CAD, technológ pripravuje postup v CAPP, kvalita používa CAQ. V CIM ide o:",["Soft Automation","Hard Automation","Integration / Strategy","MRP I"],"Soft = automatizácia inžinierskych prác (CAD, CAM, CAPP, CAQ)."],
+[10,"Ktorý cieľ patrí ku CIM?",["skrátiť priebežnú dobu vývoja a výroby","zvýšiť skladové zásoby","zvýšiť materiálovú náročnosť","znížiť kvalitu za nižšiu cenu"],"Aj nižšia materiálová a energetická náročnosť, vyššia produktivita a kvalita."],
+[10,"Hlavnou úlohou MES je:",["evidovať a spracovať dáta z technologickej úrovne v reálnom čase a dať spätnú väzbu pre riadenie","viesť účtovníctvo a hlavnú knihu","riadiť marketingové kampane","spracovať personálnu samoobsluhu"],"Spätná väzba pre automatické alebo manuálne riadenie na operatívnej úrovni."],
+[10,"Zákazník reklamuje chybnú brzdu. Treba zistiť, z akej šarže materiálu a na ktorom stroji vznikla. Ktorá úloha MES to rieši?",["sledovanie pohybu produktu a genealógia","krátkodobé rozvrhovanie","riadenie pracovnej sily","správa dokumentácie"],"Product Tracking and Genealogy."],
+[10,"Ktorá úloha NIE JE medzi úlohami MES?",["vedenie hlavnej knihy a účtovná uzávierka","riadenie údržby","dispečerské riadenie","analýza výkonnosti"],"MES má 11 úloh, napr. prideľovanie zdrojov, zber údajov, riadenie kvality."],
+[10,"Výroba sa spustí až vtedy, keď si zákazník produkt objedná, a komponenty sú „ťahané“ práve včas. Ide o princíp:",["Just In Time","MRP I","DBR","CIM"],"JIT znižuje náklady na skladovanie a časové straty."],
+[10,"Pracovisko dá predchádzajúcemu stupňu signál kartou, ktorá plní funkciu dodacieho listu. Ide o systém:",["KANBAN","MES","PPS","DBR"],"KANBAN slúži na inicializáciu výroby na signál."],
+[10,"Miesto, kde interný dodávateľ preberá informácie o požiadavkách interného odberateľa a ktoré je základným vizuálnym prvkom, je:",["kanban tabuľa","kanban karta","kanban schránka","expedičný zásobník"],"Tri prostriedky: karta, tabuľa, schránka."],
+[10,"Odberateľ vloží svoje požiadavky (karty) do:",["kanban schránky","kanban tabule","MES terminálu","expedičného zásobníka"],"Schránka slúži na odkladanie kanban kariet."]
+].map((r,i)=>({id:i,l:r[0],q:r[1],o:r[2],e:r[3]}));
+
+/* ---- čítačka ---- */
+{
+  const R=document.documentElement;
+  const sys=()=>R.dataset.theme==="dark"||(R.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"night":"paper";
+  let fs=+(localStorage.getItem?(()=>{try{return localStorage.getItem("pois-fs")}catch(e){return null}})():null)||18;
+  let rd=(()=>{try{return localStorage.getItem("pois-reader")}catch(e){return null}})();
+  const apply=()=>{R.style.setProperty("--fs",fs+"px");R.dataset.reader=rd||sys();
+    document.querySelectorAll(".reader [data-r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===R.dataset.reader))};
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  document.getElementById("fsm").onclick=()=>{fs=Math.max(15,fs-1);save("pois-fs",fs);apply()};
+  document.getElementById("fsp").onclick=()=>{fs=Math.min(24,fs+1);save("pois-fs",fs);apply()};
+  document.querySelectorAll(".reader [data-r]").forEach(b=>b.onclick=()=>{rd=b.dataset.r;save("pois-reader",rd);apply()});
+  new MutationObserver(apply).observe(R,{attributes:true,attributeFilter:["data-theme"]});
+  apply();
+}
+/* ---- stav ---- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let wrongSet=new Set(store.get("pois-wrong",[]));
+let sel=new Set(store.get("pois-lect",Object.keys(L).map(Number)));
+let S=null, tick=null;
+let lastCh=+store.get("pois-ch",0);
+const app=document.getElementById("app");
+const LET="ABCD";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function saveWrong(){store.set("pois-wrong",[...wrongSet])}
+
+function pickBalanced(pool,n){
+  const by={};pool.forEach(q=>(by[q.l]=by[q.l]||[]).push(q));
+  Object.keys(by).forEach(k=>by[k]=shuffle(by[k]));
+  const out=[];let keys=Object.keys(by);
+  while(out.length<n&&keys.length){for(const k of keys){if(by[k].length&&out.length<n)out.push(by[k].pop())}keys=keys.filter(k=>by[k].length)}
+  return shuffle(out);
+}
+
+/* ---- štart ---- */
+function home(){
+  clearInterval(tick);S=null;
+  const pool=Q.filter(q=>sel.has(q.l));
+  app.innerHTML=`
+  <header class="stack">
+    <span class="eyebrow">POIS · Ing. Prajová · ${Object.keys(L).length} prednášok · ${Q.length} otázok</span>
+    <h1>Skúškový trenažér ABCD</h1>
+    <p class="lead">Ostrý test simuluje skúšku: 20 alebo 40 otázok, minúta na otázku, vyhodnotenie až na konci. Otázky sa vyberajú rovnomerne zo zvolených prednášok. Precvičovanie ti po každej odpovedi ukáže, prečo je správna. Chybné otázky si stránka pamätá v tomto prehliadači.</p>
+  </header>
+  <section class="stack">
+    <h2>Poznámky na učenie</h2>
+    <div class="nhome">${Object.entries(L).map(([k,v])=>`<button class="nlink${+k===lastCh?" last":""}" data-n="${k}"><i>${k}</i><span>${v}</span></button>`).join("")}</div>
+  </section>
+  <section class="stack">
+    <h2>Test</h2>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:1rem;font-weight:600">Ktoré prednášky</h2><div class="row"><button class="btn ghost" id="all" style="padding:6px 12px">Všetky</button><button class="btn ghost" id="none" style="padding:6px 12px">Žiadne</button></div></div>
+    <div class="chips">${Object.entries(L).map(([k,v])=>{const n=Q.filter(q=>q.l==k).length;return `<label class="chip"><input type="checkbox" id="lec${k}" data-l="${k}" ${sel.has(+k)?"checked":""}> ${k}. ${v} <small>${n}</small></label>`}).join("")}</div>
+  </section>
+  <section class="modes">
+    <button class="mode" data-m="exam" ${pool.length<4?"disabled":""}><span class="meta">${Math.min(20,pool.length)} otázok · ${Math.min(20,pool.length)}:00</span><b>Ostrý test</b><span>Ako na skúške. Body a známka na konci.</span></button>
+    <button class="mode" data-m="exam40" ${pool.length<4?"disabled":""}><span class="meta">${Math.min(40,pool.length)} otázok · ${Math.min(40,pool.length)}:00</span><b>Veľký test</b><span>Dlhší ostrý test naprieč všetkými zvolenými prednáškami.</span></button>
+    <button class="mode" data-m="learn" ${pool.length<1?"disabled":""}><span class="meta">${pool.length} otázok · bez limitu</span><b>Precvičovanie</b><span>Okamžitá spätná väzba s vysvetlením.</span></button>
+    <button class="mode" data-m="wrong" ${wrongSet.size?"":"disabled"}><span class="meta">${wrongSet.size} uložených</span><b>Opakovať chyby</b><span>Iba otázky, ktoré si doteraz pokazil.</span></button>
+  </section>
+  ${wrongSet.size?`<div class="row"><button class="btn ghost" id="reset">Vymazať uložené chyby</button></div>`:""}
+  `;
+  app.querySelectorAll(".chip input").forEach(c=>c.onchange=()=>{const l=+c.dataset.l;c.checked?sel.add(l):sel.delete(l);store.set("pois-lect",[...sel]);home()});
+  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+  app.querySelectorAll(".nlink").forEach(b=>b.onclick=()=>notes(+b.dataset.n));
+  document.getElementById("all").onclick=()=>{sel=new Set(Object.keys(L).map(Number));store.set("pois-lect",[...sel]);home()};
+  document.getElementById("none").onclick=()=>{sel.clear();store.set("pois-lect",[]);home()};
+  const r=document.getElementById("reset");if(r)r.onclick=()=>{wrongSet.clear();saveWrong();home()};
+}
+
+function start(mode){
+  const pool=Q.filter(q=>sel.has(q.l));
+  let n=20; if(mode==="exam40"){n=40;mode="exam"}
+  let qs= mode==="exam"?pickBalanced(pool,n): mode==="wrong"?shuffle(Q.filter(q=>wrongSet.has(q.id))): shuffle(pool);
+  S={mode,qs:qs.map(q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ans:{},end:mode==="exam"?Date.now()+qs.length*60*1000:null};
+  if(S.end){tick=setInterval(()=>{const t=document.getElementById("timer");const left=S.end-Date.now();if(left<=0){finish();return}if(t){t.textContent=fmt(left);t.classList.toggle("low",left<120000)}},500)}
+  render();
+}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
+
+function render(){
+  const q=S.qs[S.i],a=S.ans[S.i],learn=S.mode!=="exam",reveal=learn&&a!==undefined;
+  const done=Object.keys(S.ans).length;
+  app.innerHTML=`
+  <div class="bar"><span>${S.mode==="exam"?"Ostrý test":S.mode==="wrong"?"Opakovanie chýb":"Precvičovanie"} · ${S.i+1} / ${S.qs.length}</span>
+    ${S.end?`<span class="timer" id="timer">${fmt(S.end-Date.now())}</span>`:`<span>${learn?scoreLine():""}</span>`}</div>
+  <div class="progress"><i style="width:${(done/S.qs.length)*100}%"></i></div>
+  <section class="panel stack">
+    <span><span class="qtag">${q.l}. ${L[q.l]}</span></span>
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${q.opts.map((o,k)=>{
+      let c="opt";
+      if(reveal){c+=" locked";if(o.ok)c+=" right";else if(k===a)c+=" wrong"}
+      else if(k===a)c+=" sel";
+      return `<button class="${c}" data-k="${k}" id="opt${k}"><span class="bub">${LET[k]}</span><span class="t">${esc(o.t)}</span></button>`}).join("")}</div>
+    ${reveal?`<div class="explain"><b>${q.opts[a].ok?"Správne.":"Nesprávne."}</b> ${esc(q.e)}<br><button class="tonote" id="tonote">Prečítať v poznámkach: ${q.l}. ${L[q.l]}</button></div>`:""}
+  </section>
+  <div class="nav">
+    <div class="row">
+      <button class="btn ghost" id="quit">Ukončiť</button>
+      ${!learn&&S.i>0?`<button class="btn ghost" id="prev">Späť</button>`:""}
+    </div>
+    <button class="btn" id="next" ${a===undefined?"disabled":""}>${S.i===S.qs.length-1?"Vyhodnotiť":"Ďalej"}</button>
+  </div>
+  <p class="keys">Klávesy: <kbd>A</kbd>–<kbd>D</kbd> alebo <kbd>1</kbd>–<kbd>4</kbd> výber, <kbd>Enter</kbd> ďalej.</p>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  document.getElementById("next").onclick=next;
+  document.getElementById("quit").onclick=()=>Object.keys(S.ans).length?finish():home();
+  const p=document.getElementById("prev");if(p)p.onclick=()=>{S.i--;render()};
+  const tn=document.getElementById("tonote");if(tn)tn.onclick=()=>notes(q.l);
+}
+function scoreLine(){let ok=0,n=0;for(const k in S.ans){n++;if(S.qs[k].opts[S.ans[k]].ok)ok++}return n?`${ok} / ${n} správne`:""}
+function choose(k){
+  const learn=S.mode!=="exam";
+  if(learn&&S.ans[S.i]!==undefined)return;
+  S.ans[S.i]=k;
+  if(learn){const q=S.qs[S.i];if(q.opts[k].ok)wrongSet.delete(q.id);else wrongSet.add(q.id);saveWrong()}
+  render();
+}
+function next(){if(S.ans[S.i]===undefined)return;if(S.i<S.qs.length-1){S.i++;render();window.scrollTo({top:0})}else finish()}
+
+document.addEventListener("keydown",e=>{
+  if(!S||!document.getElementById("next"))return;
+  const m={a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3}[e.key.toLowerCase()];
+  if(m!==undefined&&m<S.qs[S.i].opts.length){choose(m)}
+  else if(e.key==="Enter"){e.preventDefault();next()}
+});
+
+/* ---- poznámky ---- */
+function notes(l){
+  lastCh=l;store.set("pois-ch",l);
+  const src=document.querySelector(`#notes-src section[data-l="${l}"]`);
+  const keys=Object.keys(L).map(Number),ix=keys.indexOf(l),pv=keys[ix-1],nx=keys[ix+1];
+  const inQuiz=S&&S.qs&&S.qs.length;
+  app.innerHTML=`
+  <nav class="toc" aria-label="Kapitoly">${keys.map(k=>`<button data-n="${k}" aria-current="${k===l}" title="${L[k]}">${k}</button>`).join("")}</nav>
+  <header class="stack" style="gap:6px"><span class="eyebrow">Poznámky · kapitola ${l} z ${keys.length}</span><h1>${L[l]}</h1></header>
+  <article class="note">${src?src.innerHTML:"<p>Poznámky chýbajú.</p>"}</article>
+  <div class="row"><button class="btn" id="drill">Precvičiť túto kapitolu (${Q.filter(q=>q.l===l).length} otázok)</button>
+    <button class="btn ghost" id="nback">${inQuiz?"Späť k otázke":"Späť na úvod"}</button></div>
+  <div class="nfoot">
+    ${pv?`<button class="btn ghost" data-n="${pv}">← ${pv}. ${L[pv]}</button>`:"<span></span>"}
+    ${nx?`<button class="btn ghost" data-n="${nx}">${nx}. ${L[nx]} →</button>`:""}
+  </div>`;
+  app.querySelectorAll(".note table").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""))});
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>notes(+b.dataset.n));
+  document.getElementById("drill").onclick=()=>{clearInterval(tick);S={mode:"learn",qs:shuffle(Q.filter(q=>q.l===l)).map(q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ans:{},end:null};render()};
+  document.getElementById("nback").onclick=()=>inQuiz?render():home();
+  const cur=app.querySelector('.toc [aria-current="true"]');if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+  window.scrollTo({top:0});
+}
+function grade(p){return p>=92?"A":p>=83?"B":p>=74?"C":p>=65?"D":p>=56?"E":"FX"}
+function finish(){
+  clearInterval(tick);
+  const res=S.qs.map((q,i)=>({q,a:S.ans[i],ok:S.ans[i]!==undefined&&q.opts[S.ans[i]].ok}));
+  if(S.mode==="exam"){res.forEach(r=>{r.ok?wrongSet.delete(r.q.id):wrongSet.add(r.q.id)});saveWrong()}
+  const answered=S.mode==="exam"?res:res.filter(r=>r.a!==undefined);
+  const ok=answered.filter(r=>r.ok).length,tot=answered.length||1,pct=Math.round(ok/tot*100);
+  const by={};answered.forEach(r=>{const b=by[r.q.l]=by[r.q.l]||{ok:0,n:0};b.n++;if(r.ok)b.ok++});
+  const miss=answered.filter(r=>!r.ok);
+  app.innerHTML=`
+  <header class="stack"><span class="eyebrow">Vyhodnotenie · ${S.mode==="exam"?"ostrý test":"precvičovanie"}</span></header>
+  <section class="panel score">
+    <div class="grade">${grade(pct)}</div>
+    <div class="stack" style="gap:4px"><span class="num">${ok} / ${answered.length} · ${pct} %</span>
+    <span class="scale">Stupnica STU: A ≥ 92 · B ≥ 83 · C ≥ 74 · D ≥ 65 · E ≥ 56 · FX</span></div>
+  </section>
+  <section class="panel stack"><h2>Podľa prednášok</h2>
+    <div class="breakdown">${Object.entries(by).sort((a,b)=>a[0]-b[0]).map(([k,b])=>{const p=Math.round(b.ok/b.n*100);return `<span>${k}. ${L[k]}</span><span class="track"><i style="width:${p}%;background:${p>=74?"var(--ok)":p>=56?"var(--mark)":"var(--bad)"}"></i></span><span class="v">${b.ok}/${b.n}</span>`}).join("")}</div>
+  </section>
+  ${miss.length?`<section class="panel stack"><h2>Čo si zopakovať (${miss.length})</h2>
+    ${miss.map(r=>`<div class="miss"><span class="qtag" style="align-self:flex-start">${r.q.l}. ${L[r.q.l]}</span><b>${esc(r.q.q)}</b>
+      ${r.a!==undefined?`<span class="yours">Tvoja odpoveď: ${esc(r.q.opts[r.a].t)}</span>`:`<span class="yours">Bez odpovede</span>`}
+      <span class="corr">Správne: ${esc(r.q.o[0])}</span><span class="why">${esc(r.q.e)}</span></div>`).join("")}
+  </section>`:`<section class="panel"><p>Bez chyby. Skús ostrý test s inými prednáškami.</p></section>`}
+  <div class="row">
+    ${miss.length?`<button class="btn" id="redo">Opakovať tieto chyby</button>`:""}
+    <button class="btn ghost" id="home">Späť na výber</button>
+  </div>`;
+  const rd=document.getElementById("redo");
+  if(rd)rd.onclick=()=>{S={mode:"learn",qs:shuffle(miss.map(r=>({...r.q,opts:shuffle(r.q.o.map((t,i)=>({t,ok:i===0})))}))),i:0,ans:{},end:null};render()};
+  document.getElementById("home").onclick=home;
+  S.qs=[];window.scrollTo({top:0});
+}
+home();
+</script>
+
+</body></html>
